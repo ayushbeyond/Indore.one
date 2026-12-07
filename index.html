@@ -1,13 +1,1295 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indore.one</title>
-<meta http-equiv="refresh" content="0; url=/sale/">
-<link rel="canonical" href="https://indore.one/sale/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title id="metaTitle">INDORE.ONE — One City. Many Indores.</title>
+<meta name="description" content="Indore.one is an evolving digital portrait of Indore — its people, places, food, memories, stories and strange little things.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&amp;family=Nunito+Sans:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================================
+     INDORE.ONE — Immersive Cinematic Edition
+     ========================================================= */
+
+  :root{
+    --bg:#040404;
+    --bg-pure:#000000;
+    --bg-raised:#0a0a0a;
+
+    --fg:#FFFAF0; 
+    --fg-dim:#B5B0A6;
+    --fg-faint:#706A62;
+
+    --accent:#E03A26; 
+    --accent-glow:rgba(224,58,38,0.45);
+
+    --gold-1:#F7E9C4;
+    --gold-2:#D4AF37;
+    --gold-3:#8D6B32;
+    --gold-gradient:linear-gradient(110deg, #F7E9C4 0%, #D4AF37 45%, #9A7B38 100%);
+
+    --line:rgba(243,238,229,.14);
+    --line-soft:rgba(243,238,229,.07);
+
+    --edge:clamp(20px,5vw,64px);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{
+    background:var(--bg-pure);
+    overflow-x:clip;
+    width:100%; 
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-3) var(--bg-pure);
+  }
+  body{
+    background:var(--bg-pure);
+    color:var(--fg);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:clip;
+    width:100%;
+    position:relative;
+    overscroll-behavior-y: contain;
+  }
+
+  /* ---- Themed scrollbar (kills the default light track on the edge) ---- */
+  ::-webkit-scrollbar{ width:9px; height:9px; }
+  ::-webkit-scrollbar-track{ background:var(--bg-pure); }
+  ::-webkit-scrollbar-thumb{
+    background:linear-gradient(180deg,var(--gold-2),var(--gold-3));
+    border-radius:10px; border:2px solid var(--bg-pure); background-clip:padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--gold-1); background-clip:padding-box; }
+  ::-webkit-scrollbar-corner{ background:var(--bg-pure); }
+  img,video{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:var(--fg);}
+
+  /* ---- Cinematic Overlays ---- */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:500;
+    opacity:.055;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .gold{
+    background:var(--gold-gradient);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:var(--gold-2);
+  }
+
+  /* =========================================================
+     PRELOADER
+     ========================================================= */
+  .preloader {
+    position: fixed; inset: 0; z-index: 1000;
+    background: var(--bg-pure); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 28px;
+    opacity: 1; visibility: visible;
+    transition: opacity 0.8s cubic-bezier(.16,1,.3,1), visibility 0.8s ease;
+  }
+  .preloader.loaded { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .preloader-mark {
+    position: relative;
+    width: 72px; height: 72px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .preloader-logo {
+    position: relative; z-index: 1;
+    width: 40px; height: auto; object-fit: contain;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,.55));
+    animation: preloaderPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes preloaderPulse {
+    0%, 100% { opacity: .68; transform: scale(.93); }
+    50%      { opacity: 1;  transform: scale(1); }
+  }
+
+  .preloader-bar {
+    width: 116px; height: 2px; border-radius: 2px; overflow: hidden;
+    background: rgba(212,175,55,.12);
+  }
+  .preloader-bar span {
+    display: block; height: 100%; width: 36%; border-radius: 2px;
+    background: var(--gold-gradient);
+    animation: preloaderBar 1.5s cubic-bezier(.65,0,.35,1) infinite;
+  }
+  @keyframes preloaderBar {
+    0%   { transform: translateX(-120%); }
+    100% { transform: translateX(380%); }
+  }
+
+  .preloader-word {
+    font-family: 'Space Grotesk', sans-serif; font-size: 9.5px; font-weight: 600;
+    letter-spacing: .32em; text-transform: uppercase; color: var(--fg-faint);
+  }
+
+  /* =========================================================
+     HEADER
+     ========================================================= */
+  .top-scrim {
+    position: fixed; top: 0; left: 0; width: 100%; height: clamp(110px, 16vh, 170px);
+    z-index: 290; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.28) 45%, rgba(0,0,0,0) 100%);
+    opacity: 0; transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+  body.video-ended .top-scrim { opacity: 1; }
+
+  header {
+    position: fixed; top: 28px; left: 50%; transform: translateX(-50%) translateY(-18px);
+    z-index: 300; display: flex; align-items: center; justify-content: space-between;
+    width: min(1320px, calc(100% - 64px)); max-width: 1320px; min-height: 64px; padding: 11px 12px 11px 24px;
+    background: linear-gradient(180deg, rgba(20,20,20,.78), rgba(7,7,7,.88));
+    backdrop-filter: blur(28px) saturate(155%); -webkit-backdrop-filter: blur(28px) saturate(155%);
+    border-radius: 999px; border: 1px solid rgba(212,175,55,.22);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.58), 0 2px 0 rgba(255,255,255,0.02) inset, 0 0 0 1px rgba(255,255,255,0.015) inset;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1),
+                border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  body.video-ended header { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+  header:hover { border-color: rgba(212,175,55,.32); box-shadow: 0 14px 44px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.07); }
+
+  .logo-link { display: flex; align-items: center; }
+  .logo-img { height: 36px; width: auto; display: block; object-fit: contain; transition: opacity 0.4s ease; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4)); }
+
+  nav.links { display: flex; align-items: center; gap: clamp(24px, 2.2vw, 34px); }
+  nav.links a:not(.nav-cta) {
+    position: relative;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--fg-dim); transition: color 0.3s ease; cursor: pointer;
+    padding-bottom: 2px;
+  }
+  nav.links a:not(.nav-cta)::after {
+    content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 1px;
+    background: var(--gold-2); transition: width 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+  nav.links a:not(.nav-cta):hover::after { width: 100%; }
+  nav.links a:not(.nav-cta):hover { color: var(--fg); }
+
+  .nav-cta {
+    border: 1px solid rgba(212,175,55,.45); padding: 11px 20px; border-radius: 100px;
+    color: var(--fg) !important; font-weight: 600 !important;
+    font-size: 10px !important; letter-spacing: 0.15em !important; text-transform: uppercase;
+    background: linear-gradient(180deg, rgba(212,175,55,0.1), rgba(212,175,55,0.03));
+    transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .nav-cta:hover {
+    border-color: var(--gold-2); background: linear-gradient(180deg, rgba(212,175,55,0.22), rgba(212,175,55,0.08));
+    transform: translateY(-1px); box-shadow: 0 6px 18px rgba(212,175,55,0.18);
+  }
+  .menu-btn { display: none; }
+
+  @media (max-width: 768px) {
+    header { padding: 9px 16px 9px 20px; top: 16px; width: calc(100% - 24px); min-height: 56px; }
+    .logo-img { height: 28px; }
+    nav.links {
+      position: fixed; top: 0; right: 0; height: 100svh; width: 80vw; max-width: 320px;
+      background: #0a0a0a; border-left: 1px solid var(--line);
+      flex-direction: column; align-items: flex-start; justify-content: center; gap: 32px;
+      padding: 0 var(--edge); transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+    }
+    nav.links.open { transform: translateX(0); }
+    .menu-btn {
+      display: flex; z-index: 320; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--line-soft); align-items: center; justify-content: center;
+      background: none; color: var(--fg);
+    }
+    .menu-btn span { position: relative; width: 14px; height: 1px; background: var(--fg); }
+    .menu-btn span::before, .menu-btn span::after { content: ''; position: absolute; left: 0; width: 14px; height: 1px; background: var(--fg); }
+    .menu-btn span::before { top: -4px; } .menu-btn span::after { top: 4px; }
+  }
+
+  /* =========================================================
+     CINEMATIC STAGE (INTRO)
+     ========================================================= */
+  .story-container { position: relative; height: 900vh; background: var(--bg-pure); }
+  @media (max-width: 900px), (hover: none) {
+    .story-container { height: 420vh; }
+  }
+  .story-stage {
+    position: sticky; top: 0; left: 0; width: 100%; height: 100svh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; z-index: 1; transform: translateZ(0);
+  }
+
+  .video-layer {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2;
+    background: var(--bg-pure);
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+    transform-origin: 50% 50%;
+    will-change: opacity, transform, filter;
+  }
+  .video-layer canvas {
+    position: absolute; inset: -3%; width: 106%; height: 106%;
+    display: block; background: var(--bg-pure);
+    transform: perspective(1400px) translateZ(0);
+    will-change: transform;
+  }
+  @media (prefers-reduced-motion: reduce) { .video-layer canvas { transform: none !important; } }
+  .video-layer::after {
+    content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 35%, rgba(0,0,0,.96) 100%);
+  }
+
+  /* ---- Mobile static hero image ---- */
+  .image-layer {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1;
+    background: var(--bg-pure);
+    opacity: 0;
+    display: block; overflow: hidden;
+    will-change: opacity;
+  }
+  .image-layer img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 20%;
+    transform: scale(1.13) translateY(10px) translateZ(0);
+    transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+  .image-layer::after {
+    content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background: radial-gradient(130% 95% at 50% 42%, rgba(0,0,0,0) 30%, rgba(0,0,0,.97) 100%);
+  }
+
+  .intro-black-transition {
+    position: absolute; inset: 0; z-index: 6;
+    background: #000; opacity: 0; pointer-events: none;
+    will-change: opacity;
+  }
+
+  /* Gold scroll cue, bottom-right of the opening film. */
+  @keyframes scrollPromptBreathe {
+    0%, 100% { box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 0 0 rgba(212,175,55,.30), inset 0 1px 0 rgba(255,255,255,.06); }
+    50%      { box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 0 7px rgba(212,175,55,0),   inset 0 1px 0 rgba(255,255,255,.06); }
+  }
+  @keyframes scrollPromptNudge {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(3px); }
+  }
+  .scroll-enter-prompt {
+    position: absolute;
+    right: clamp(22px, 6.5vw, 96px);
+    bottom: clamp(24px, 7.5vh, 76px);
+    z-index: 3;
+    height: 46px;
+    min-width: 168px;
+    padding: 0 8px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(212,175,55,.4);
+    background: linear-gradient(180deg, rgba(24,22,16,.86), rgba(6,6,4,.94));
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    color: var(--gold-1);
+    opacity: 1;
+    animation: scrollPromptBreathe 3.2s ease-in-out infinite;
+    transition: opacity .55s cubic-bezier(.16,1,.3,1), transform .35s ease, border-color .3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .scroll-enter-prompt .scroll-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    line-height: 1;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: var(--gold-2);
+  }
+  .scroll-enter-prompt .scroll-arrow {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold-gradient);
+    color: #17130a;
+    line-height: 1;
+    box-shadow: 0 0 16px rgba(212,175,55,.35);
+    animation: scrollPromptNudge 1.9s ease-in-out infinite;
+  }
+  .scroll-enter-prompt .scroll-arrow svg {
+    width: 13px;
+    height: 13px;
+    display: block;
+  }
+  .scroll-enter-prompt::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: inherit;
+    border: 1px solid rgba(212,175,55,.10);
+    pointer-events: none;
+  }
+  body.intro-zooming .scroll-enter-prompt,
+  body.intro-blackout .scroll-enter-prompt,
+  body.intro-content .scroll-enter-prompt {
+    opacity: 0;
+  }
+  @media (max-width: 768px) {
+    .scroll-enter-prompt {
+      right: 6vw;
+      bottom: 9vh;
+      height: 40px;
+      min-width: 146px;
+      padding-left: 16px;
+      padding-right: 6px;
+      gap: 10px;
+    }
+    .scroll-enter-prompt .scroll-label {
+      font-size: 8.5px;
+      letter-spacing: .17em;
+    }
+    .scroll-enter-prompt .scroll-arrow {
+      width: 27px;
+      height: 27px;
+      flex-basis: 27px;
+    }
+    .scroll-enter-prompt .scroll-arrow svg { width: 11px; height: 11px; }
+  }
+
+  body.intro-zooming header,
+  body.intro-blackout header {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  body.intro-content header {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.intro-content .top-scrim { opacity: 1; }
+  /* The intro resolves to black + logo artwork; do not reveal the generic hero image here. */
+  body.intro-content .image-layer { opacity: 0 !important; visibility: hidden !important; }
+  body.intro-zooming .persistent-icon-layer,
+  body.intro-blackout .persistent-icon-layer { opacity: 0 !important; }
+
+  body.intro-zooming .story-layer,
+  body.intro-blackout .story-layer { opacity: 0 !important; }
+  /* Mobile keeps the same scroll-scrubbed video sequence. */
+  @media (max-width: 768px) {
+    .video-layer { display: block !important; }
+    .image-layer { display: block; }
+    .image-layer img { transform: scale(1.18) translateY(18px) translateZ(0); }
+  }
+
+  /* ---- Persistent Static Icon Layer (Slightly smaller, locked in place, no transition) ---- */
+  .persistent-icon-layer {
+    position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center;
+    pointer-events: none; opacity: 0; filter: blur(0px);
+    will-change: opacity, transform, filter;
+  }
+  .intro-icon-asset {
+    max-width: min(520px, 60vw); width: 100%; height: auto;
+    transform: translateY(-7vh);
+    filter: drop-shadow(0 25px 50px rgba(0,0,0,0.9));
+  }
+
+  /* ---- Sequential Typography Reveal Layers at the bottom under the icon ---- */
+  .story-layers-wrapper { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .story-layer {
+    position: absolute; inset: 0; margin: auto; width: 100%; height: 100%;
+    text-align: center; opacity: 0; filter: blur(12px); transform: translateY(12px) scale(.985);
+    transition: opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1), filter 1.25s cubic-bezier(0.16, 1, 0.3, 1), transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: clamp(60px, 10vh, 100px); padding-left: var(--edge); padding-right: var(--edge);
+  }
+  .story-layer.active { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); pointer-events: auto; }
+  .story-layer.past { opacity: 0; filter: blur(6px); transform: translateY(-4px) scale(1.01); transition-duration: 1s; }
+
+  /* ---- Canonical typography assets: supplied reference images ---- */
+  .intro-logo-asset {
+    display: block;
+    width: min(920px, 78vw);
+    max-width: 78vw;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.85));
+  }
+  .story-layer img.intro-logo-asset { flex: 0 0 auto; }
+  .fallback-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(40px, 6vw, 90px);
+    font-weight: 400;
+    color: var(--gold-1);
+    text-shadow: 0 4px 24px rgba(0,0,0,.65);
+  }
+
+  @media (max-width: 600px) {
+    .intro-logo-asset {
+      width: min(84vw, 760px);
+      max-width: 84vw;
+    }
+  }
+
+  /* =========================================================
+     IMMERSIVE STORYTELLING SECTION (FULL BACKGROUND CHAPTERS)
+     ========================================================= */
+  .about-section {
+    position: relative; z-index: 10; background: var(--bg-pure);
+    height: 700vh;
+  }
+  .about-sticky-wrapper {
+    position: sticky; top: 0; left: 0; width: 100%; height: 100svh;
+    overflow: hidden;
+  }
+
+  /* ---- Skyline background — spans the whole storytelling section,
+     sits behind every chapter, pans on scroll, glows on hover ---- */
+  .skyline-bg-layer {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden;
+    background: var(--bg-pure);
+  }
+  .skyline-bg-img {
+    position: absolute; top: 50%; left: 50%;
+    width: 155%; max-width: none; min-width: 1400px; height: auto;
+    transform: translate(-50%, -50%) translateX(var(--skyline-pan, 0%));
+    will-change: transform, filter;
+    filter: brightness(0.62) saturate(1.05) contrast(1.05);
+    transition: filter 0.7s cubic-bezier(0.16,1,0.3,1);
+    pointer-events: none; user-select: none;
+  }
+  /* Left kept moodier/darker, right side eased brighter for depth */
+  .skyline-bg-fade {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(4,4,4,.94) 0%, rgba(4,4,4,.62) 38%, rgba(4,4,4,.28) 68%, rgba(4,4,4,.05) 100%),
+      linear-gradient(0deg, rgba(4,4,4,.9) 0%, rgba(4,4,4,.2) 32%, rgba(4,4,4,0) 55%, rgba(4,4,4,.55) 100%);
+  }
+  /* Cursor-tracked light source */
+  .skyline-glow {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    opacity: 0; transition: opacity 0.55s ease;
+    background: radial-gradient(circle 420px at var(--mx, 50%) var(--my, 50%),
+      rgba(247,233,196,.40), rgba(212,175,55,.16) 42%, transparent 72%);
+    mix-blend-mode: screen;
+  }
+  .skyline-bg-layer.is-hovering .skyline-glow { opacity: 1; }
+  .skyline-bg-layer.is-hovering .skyline-bg-img { filter: brightness(0.82) saturate(1.18) contrast(1.08); }
+
+  @media (max-width: 900px) {
+    .skyline-bg-img { min-width: 1100px; filter: brightness(0.55) saturate(1.05); }
+  }
+
+  .story-block {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: flex-start;
+    padding: 0 clamp(32px, 8vw, 120px);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: scale(1.06); filter: blur(10px);
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 1.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                filter 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 1.4s ease;
+  }
+  .story-block.active-chapter {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: scale(1); filter: blur(0);
+    z-index: 2;
+  }
+  .story-block.past-chapter {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: scale(0.96); filter: blur(8px);
+    z-index: 1;
+  }
+
+  /* Full background image for each chapter */
+  .story-block-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1;
+    overflow: hidden;
+  }
+  .story-block-bg img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    filter: brightness(0.6) contrast(1.1);
+    opacity: 0.5;
+    transform: scale(1);
+    transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+  }
+  .story-block.active-chapter .story-block-bg img {
+    transform: scale(1.04);
+  }
+  /* Cinematic dark gradient tint over full screen image */
+  .story-block-bg::after {
+    content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.4) 100%),
+                radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.85) 100%);
+  }
+
+  /* Storytelling content positioning & stagger animation */
+  .story-block-content {
+    position: relative; z-index: 3; max-width: 720px; width: 100%;
+  }
+
+  .story-block-tag {
+    font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px;
+    text-shadow: 0 0 22px var(--accent-glow);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+  }
+  .story-block.active-chapter .story-block-tag {
+    opacity: 1; transform: translateY(0);
+  }
+
+  .story-block-title {
+    font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+    font-size: clamp(34px, 4.8vw, 68px); line-height: 1.14; margin-bottom: 30px;
+    color: var(--fg); text-shadow: 0 4px 24px rgba(0,0,0,.65);
+    opacity: 0; transform: translateY(25px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s;
+  }
+  .story-block.active-chapter .story-block-title {
+    opacity: 1; transform: translateY(0);
+  }
+
+  .story-block-desc {
+    font-family: 'Inter', sans-serif; font-weight: 300; font-size: clamp(14.5px, 1.15vw, 19px);
+    color: var(--fg-dim); margin-bottom: 20px; max-width: 92%; line-height: 1.72;
+    text-shadow: 0 2px 14px rgba(0,0,0,.55);
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+  }
+  .story-block.active-chapter .story-block-desc {
+    opacity: 1; transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    .about-section { height: auto; }
+    .about-sticky-wrapper { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; }
+    .story-block {
+      position: relative; inset: auto; width: 100%; height: 100svh;
+      padding: 0 var(--edge); opacity: 1; visibility: visible; pointer-events: auto;
+      transform: none !important; filter: none !important;
+      scroll-snap-align: start; scroll-snap-stop: always;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+    .story-block-content { max-width: 100%; padding: 92px 0 48px; }
+    .story-block-desc { margin-bottom: 14px; }
+    html { scroll-snap-type: y proximity; }
+    .site-footer { scroll-snap-align: start; }
+  }
+
+  /* =========================================================
+     FOOTER — Editorial / Cinematic
+     ========================================================= */
+  .site-footer {
+    position: relative; z-index: 10; overflow: hidden;
+    background:
+      radial-gradient(80% 100% at 15% 0%, rgba(212,175,55,.10), transparent 55%),
+      linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+    border-top: 1px solid rgba(212,175,55,.14);
+    padding: 110px var(--edge) 28px;
+  }
+  .site-footer::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent);
+    opacity: .55;
+  }
+  .footer-watermark {
+    position: absolute; left: -2vw; bottom: 54px; z-index: 0;
+    font-family: 'Space Grotesk', sans-serif; font-size: clamp(110px, 19vw, 290px);
+    font-weight: 700; line-height: .72; letter-spacing: -.07em;
+    color: rgba(255,255,255,.028); white-space: nowrap; pointer-events: none;
+    user-select: none;
+  }
+  .footer-main { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; }
+  .footer-intro {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .9fr);
+    gap: clamp(50px, 9vw, 150px); padding-bottom: 78px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .footer-kicker {
+    font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: .28em; text-transform: uppercase; color: var(--gold-2);
+    margin-bottom: 18px;
+  }
+  .footer-headline {
+    font-family: 'Instrument Serif', serif; font-size: clamp(52px, 7.2vw, 108px);
+    line-height: .9; font-weight: 400; letter-spacing: -.045em; max-width: 900px;
+    color: var(--fg); text-wrap: balance;
+  }
+  .footer-headline em { color: var(--gold-2); font-style: italic; }
+  .footer-lead {
+    color: var(--fg-dim); font-size: clamp(15px, 1.3vw, 18px); font-weight: 300;
+    line-height: 1.7; max-width: 520px; margin-top: 26px;
+  }
+  .footer-story-link {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 28px;
+    padding: 13px 18px 13px 20px; border: 1px solid rgba(212,175,55,.35);
+    border-radius: 999px; color: var(--fg); background: rgba(212,175,55,.05);
+    font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase; transition: .3s ease;
+  }
+  .footer-story-link span:last-child { color: var(--gold-2); font-size: 14px; }
+  .footer-story-link:hover { transform: translateY(-2px); border-color: rgba(212,175,55,.7); background: rgba(212,175,55,.10); }
+  .footer-side { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-content: start; }
+  .footer-group h4 {
+    font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600;
+    letter-spacing: .24em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 18px;
+  }
+  .footer-group ul { list-style: none; }
+  .footer-group li { margin-bottom: 11px; }
+  .footer-group a, .footer-location {
+    color: var(--fg-dim); font-size: 14px; line-height: 1.35; transition: color .25s ease;
+  }
+  .footer-group a:hover { color: var(--fg); }
+  .footer-location { color: var(--fg-faint); margin-top: 18px; }
+  .footer-brand-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 30px;
+    padding: 28px 0 20px;
+  }
+  .footer-logo { height: 30px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0,0,0,.45)); }
+  .footer-note {
+    color: var(--fg-faint); font-family: 'Space Grotesk', sans-serif; font-size: 10px;
+    letter-spacing: .18em; text-transform: uppercase;
+  }
+  .footer-bottom {
+    position: relative; z-index: 1; max-width: 1400px; margin: 0 auto;
+    padding-top: 18px; border-top: 1px solid var(--line-soft);
+    display: flex; justify-content: space-between; gap: 20px;
+    color: var(--fg-faint); font-size: 11px; letter-spacing: .05em;
+  }
+  @media(max-width: 900px) {
+    .footer-intro { grid-template-columns: 1fr; gap: 50px; }
+  }
+  @media(max-width: 600px) {
+    .site-footer { padding-top: 80px; }
+    .footer-side { grid-template-columns: 1fr 1fr; }
+    .footer-brand-row, .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .footer-watermark { font-size: 28vw; bottom: 90px; }
+  }
+</style>
 </head>
-<body style="font-family:system-ui,sans-serif;background:#f5b700;color:#1b1a17;padding:40px">
-<p>Indore.one is available. <a href="/sale/">See the offer</a>.</p>
-</body>
-</html>
+<body>
+
+<div class="grain"></div>
+<div class="top-scrim"></div>
+
+<!-- PRELOADER -->
+<div id="preloader" class="preloader">
+  <div class="preloader-mark">
+    <img src="images/logo.webp" alt="" class="preloader-logo" onerror="this.style.display='none'">
+  </div>
+  <div class="preloader-bar"><span></span></div>
+  <div class="preloader-word" id="preloaderWord">Loading Indore</div>
+</div>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <a href="#top" class="logo-link">
+    <span style="font-family: Instrument Serif; font-size: 24px; color: var(--gold-2);">INDORE.ONE</span>
+  </a>
+  
+  <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span></button>
+  
+  <nav class="links" id="navLinks">
+    <a href="#about">City</a>
+    <a href="#stories">Stories</a>
+    <a href="#food">Food</a>
+    <a href="#people">People</a>
+    <a href="#explore">Explore</a>
+    <a href="/sale/">Domain for sale</a>
+    <a href="#submit" class="nav-cta">Submit a Story ↗</a>
+  </nav>
+</header>
+
+<!-- CINEMATIC INTRO -->
+<main id="storyContainer" class="story-container">
+  <div id="top" class="story-stage">
+    <div id="videoLayer" class="video-layer" style="opacity: 1; transform: scale(1) translateZ(0px); filter: none;">
+      <canvas id="openingCanvas" aria-label="Walking up to the Rajwada gate, Indore"></canvas>
+
+      <!-- Scroll cue -->
+      <div id="scrollEnterPrompt" class="scroll-enter-prompt" aria-hidden="true" style="left: auto; top: auto; opacity: 1;">
+        <span class="scroll-label">Scroll to enter</span>
+        <span class="scroll-arrow">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 9L12 16L19 9" stroke="#17130a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <div id="imageLayer" class="image-layer" style="visibility: visible; opacity: 0;">
+      <img id="heroImage" src="assets/asset1.webp" alt="INDORE.ONE" loading="eager">
+    </div>
+
+
+    <!-- Pure-black cinematic beat between the door zoom and the next content -->
+    <div id="introBlackTransition" class="intro-black-transition" aria-hidden="true" style="opacity: 0;"></div>
+
+    <!-- Persistent Static Icon Layer (Slightly smaller, locked in place, no transition) -->
+    <div class="persistent-icon-layer">
+      <img src="images/icon.png" alt="Indore Icon" class="intro-icon-asset" onerror="this.style.display='none'">
+    </div>
+
+    <!-- Sequential Typography Reveal Layers at the bottom under the icon -->
+    <div class="story-layers-wrapper">
+      <div class="story-layer">
+        <img src="images/text1.png" alt="INDORE.ONE" class="intro-logo-asset">
+      </div>
+      <div class="story-layer">
+        <img src="images/text2.png" alt="इंदौर.वन" class="intro-logo-asset">
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- IMMERSIVE STORYTELLING SECTION (FULL BACKGROUND CHAPTERS) -->
+<section id="about" class="about-section">
+  <div class="about-sticky-wrapper" id="aboutStickyWrapper">
+
+    <!-- Persistent skyline backdrop — pans on scroll, glows toward the cursor -->
+    <div class="skyline-bg-layer" id="skylineLayer">
+      <img src="images/indore-skyline.png" alt="Indore Skyline" class="skyline-bg-img" id="skylineImg">
+      <div class="skyline-bg-fade"></div>
+      <div class="skyline-glow"></div>
+    </div>
+
+    <!-- Chapter 1 -->
+    <div class="story-block active-chapter" data-chapter="0">
+      <div class="story-block-bg">
+        <img src="assets/asset1.webp" alt="Indore City">
+      </div>
+      <div class="story-block-content">
+        <div class="story-block-tag">THE CITY</div>
+        <h2 class="story-block-title">Indore doesn't really introduce itself. It just grows on you.</h2>
+        <p class="story-block-desc">A city of old walls, crowded streets, impossible shortcuts, early-morning poha, late-night Sarafa, and people who somehow know someone who knows you.</p>
+        <p class="story-block-desc">Indore is not one thing. It's a collection of habits, places, characters, memories and little rituals that make the city unmistakably itself.</p>
+      </div>
+    </div>
+
+    <!-- Chapter 2 -->
+    <div class="story-block" data-chapter="1">
+      <div class="story-block-bg">
+        <img src="assets/asset2.webp" alt="Indore Food">
+      </div>
+      <div class="story-block-content">
+        <div class="story-block-tag">THE FOOD</div>
+        <h2 class="story-block-title">Some cities have food. Indore has opinions about food.</h2>
+        <p class="story-block-desc">Poha before the day starts. Samosa when it shouldn't be. Chaat after dinner. Sarafa when the jewellery shops close.</p>
+        <p class="story-block-desc">Food here isn't just something you eat. It's how people meet, argue, recommend, compare and decide which place is actually better.</p>
+      </div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <div class="story-block" data-chapter="2">
+      <div class="story-block-bg">
+        <img src="assets/asset3.webp" alt="Indore People">
+      </div>
+      <div class="story-block-content">
+        <div class="story-block-tag">THE PEOPLE</div>
+        <h2 class="story-block-title">The city is its people. Literally.</h2>
+        <p class="story-block-desc">The shopkeeper who remembers your order. The chaiwala who knows half the neighbourhood. The artist working out of a tiny studio. The old Indori who has watched Rajwada change around him.</p>
+        <p class="story-block-desc">Indore makes more sense when you stop looking at its landmarks and start looking at the people moving through them.</p>
+      </div>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div class="story-block" data-chapter="3">
+      <div class="story-block-bg">
+        <img src="assets/asset4.webp" alt="Indore Memory">
+      </div>
+      <div class="story-block-content">
+        <div class="story-block-tag">THE MEMORY</div>
+        <h2 class="story-block-title">Indore has changed. The memories haven't.</h2>
+        <p class="story-block-desc">Old cinemas. Old markets. Old houses. Old photographs. Places that disappeared but somehow still exist in conversation.</p>
+        <p class="story-block-desc">This is where Indore.one becomes an archive of the city — not just documenting what Indore is, but what it used to be.</p>
+      </div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <div class="story-block" data-chapter="4">
+      <div class="story-block-bg">
+        <img src="assets/asset5.webp" alt="Indore Strange Little Things">
+      </div>
+      <div class="story-block-content">
+        <div class="story-block-tag">THE STRANGE LITTLE THINGS</div>
+        <h2 class="story-block-title">Then there are the things that are simply… Indore.</h2>
+        <p class="story-block-desc">The shortcuts nobody can explain. The “five-minute” distance that isn't five minutes. The argument over where the best poha actually is. The person who knows your cousin's friend's brother.</p>
+        <p class="story-block-desc">The things that would sound completely ordinary to an Indori and completely insane to everyone else.</p>
+        <p class="story-block-desc" style="margin-top: 20px; font-weight: 500;">This is the Indore we want to document.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="site-footer">
+  <div class="footer-watermark" aria-hidden="true">INDORE.ONE</div>
+  <div class="footer-main">
+    <div class="footer-intro">
+      <div>
+        <div class="footer-kicker">THE CITY, CONTINUED</div>
+        <h2 class="footer-headline">One city. <em>Many Indores.</em></h2>
+        <p class="footer-lead">A growing digital portrait of Indore — its people, places, food, memories, stories and strange little things. Made for the city that never stays still.</p>
+        <a href="#submit" class="footer-story-link"><span>Submit a story</span><span>↗</span></a>
+      </div>
+
+      <div class="footer-side">
+        <div class="footer-group">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">The City</a></li>
+            <li><a href="#stories">Stories</a></li>
+            <li><a href="#food">Food</a></li>
+            <li><a href="#people">People</a></li>
+            <li><a href="#explore">Explore</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-group">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+            <li><a href="#submit">Submit a story ↗</a></li>
+            <li><a href="/sale/">Indore.one is for sale ↗</a></li>
+          </ul>
+          <div class="footer-location">Indore, Madhya Pradesh<br>India</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-brand-row">
+      <span style="font-family: Instrument Serif; font-size: 24px; color: var(--gold-2);">INDORE.ONE</span>
+      <div class="footer-note">Documenting the city, one story at a time.</div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 INDORE.ONE</span>
+    <span>Made in Indore.</span>
+  </div>
+</footer>
+
+<script>
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+
+  const body = document.body;
+
+  const canvas = document.getElementById('openingCanvas');
+  const ctx = canvas.getContext('2d');
+  const videoLayer = document.getElementById('videoLayer');
+  const imageLayer = document.getElementById('imageLayer');
+  const heroImage = document.getElementById('heroImage');
+  const introBlackTransition = document.getElementById('introBlackTransition');
+  const scrollEnterPrompt = document.getElementById('scrollEnterPrompt');
+  const storyContainer = document.getElementById('storyContainer');
+  const layers = document.querySelectorAll('.story-layer');
+  const preloader = document.getElementById('preloader');
+  
+  const aboutSection = document.getElementById('about');
+  const storyBlocks = document.querySelectorAll('.story-block');
+  const skylineLayer = document.getElementById('skylineLayer');
+  const skylineImg = document.getElementById('skylineImg');
+  const aboutStickyWrapper = document.getElementById('aboutStickyWrapper');
+
+  const totalLayers = layers.length;
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+  // Scroll cue sits at the lower-right of the opening film on every screen size.
+  function positionScrollPromptToVideo() {
+    if (!scrollEnterPrompt || !videoLayer) return;
+    scrollEnterPrompt.style.left = 'auto';
+    scrollEnterPrompt.style.top = 'auto';
+  }
+
+  function hidePreloader() {
+    if (preloader && !preloader.classList.contains('loaded')) {
+      preloader.classList.add('loaded');
+    }
+  }
+
+  // ---- Frame sequence: 120 watermark-free stills drawn to canvas.
+  // Seeking an MP4 on scroll stutters (keyframes every 12 frames);
+  // painting stills is frame-accurate in both directions, on every device.
+  const FRAME_COUNT = 120;
+  const frameSrc = i => `frames/${String(i + 1).padStart(3, '0')}.webp`;
+  const frames = new Array(FRAME_COUNT);
+  let loadedCount = 0, ready = false;
+  const preloaderWord = document.getElementById('preloaderWord');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function loadFrame(i) {
+    return new Promise(res => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => { frames[i] = img; loadedCount++; res(); };
+      img.onerror = () => res();
+      img.src = frameSrc(i);
+    });
+  }
+  // First frame, then a coarse pass (every 8th) so scrubbing works early, then the rest.
+  (async () => {
+    await loadFrame(0);
+    ready = true; resizeCanvas(); drawFrame(0);
+    const order = [];
+    for (let i = 8; i < FRAME_COUNT; i += 8) order.push(i);
+    for (let i = 1; i < FRAME_COUNT; i++) if (i % 8) order.push(i);
+    let next = 0;
+    const worker = async () => { while (next < order.length) { await loadFrame(order[next++]); if (preloaderWord) preloaderWord.textContent = `Loading Indore · ${Math.round(loadedCount / FRAME_COUNT * 100)}%`; if (loadedCount >= 24) hidePreloader(); } };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    hidePreloader();
+  })();
+  setTimeout(hidePreloader, isMobile ? 4500 : 3000);
+
+  function nearestLoaded(i, dir) {
+    for (let k = 0; k < FRAME_COUNT; k++) {
+      const j = i + k * dir;
+      if (j >= 0 && j < FRAME_COUNT && frames[j]) return frames[j];
+      const j2 = i - k * dir;
+      if (j2 >= 0 && j2 < FRAME_COUNT && frames[j2]) return frames[j2];
+    }
+    return null;
+  }
+
+  let cw = 0, ch = 0;
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.getBoundingClientRect();
+    cw = Math.max(1, Math.round(r.width * dpr));
+    ch = Math.max(1, Math.round(r.height * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; lastDrawn = -1; }
+  }
+  function paint(img, alpha) {
+    if (!img) return;
+    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  }
+  let lastDrawn = -1;
+  // Cross-fades between neighbouring stills so 12 fps reads as continuous motion.
+  function drawFrame(pos) {
+    pos = Math.max(0, Math.min(FRAME_COUNT - 1, pos));
+    const key = Math.round(pos * 40);
+    if (key === lastDrawn) return;
+    lastDrawn = key;
+    const i = Math.floor(pos), f = pos - i;
+    const a = frames[i] || nearestLoaded(i, -1);
+    const b = f > 0.001 ? (frames[i + 1] || null) : null;
+    ctx.globalAlpha = 1;
+    paint(a, 1);
+    if (b && b !== a) paint(b, f);
+    ctx.globalAlpha = 1;
+  }
+
+  // ---- 3D parallax: the film tilts toward the cursor like a window into the street.
+  let tiltX = 0, tiltY = 0, tiltTX = 0, tiltTY = 0;
+  if (!isMobile && !reduceMotion) {
+    window.addEventListener('mousemove', e => {
+      tiltTY = (e.clientX / window.innerWidth - 0.5) * 2;
+      tiltTX = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+  }
+
+  let targetTime = 0, currentTime = 0;
+  const duration = FRAME_COUNT - 1;
+  const VIDEO_PORTION = 0.50;
+  const ZOOM_END = 0.64;
+  const BLACK_END = 0.72;
+
+  window.addEventListener('resize', () => { positionScrollPromptToVideo(); resizeCanvas(); }, { passive: true });
+
+  let targetScrollY = window.scrollY;
+  let currentScrollY = window.scrollY;
+  const easeFactor = isMobile ? 0.1 : 0.055;
+
+  window.addEventListener('scroll', () => {
+    targetScrollY = window.scrollY;
+    if (!isMobile) scheduleSnap();
+  }, { passive: true });
+
+  // Skyline hover glow — cursor acts as the light source.
+  // Listens on the whole sticky wrapper (not just the bg layer itself) so it
+  // still fires when the cursor is over a chapter's own content sitting on top.
+  if (skylineLayer && aboutStickyWrapper && !isMobile) {
+    aboutStickyWrapper.addEventListener('mousemove', (e) => {
+      const rect = skylineLayer.getBoundingClientRect();
+      const mx = ((e.clientX - rect.left) / rect.width) * 100;
+      const my = ((e.clientY - rect.top) / rect.height) * 100;
+      skylineLayer.style.setProperty('--mx', mx + '%');
+      skylineLayer.style.setProperty('--my', my + '%');
+      skylineLayer.classList.add('is-hovering');
+    });
+    aboutStickyWrapper.addEventListener('mouseleave', () => {
+      skylineLayer.classList.remove('is-hovering');
+    });
+  }
+
+  function updateAnimations(scrollY) {
+    const stRect = storyContainer.getBoundingClientRect();
+    const scrollableHeight = storyContainer.offsetHeight - window.innerHeight;
+    
+    let progress = -stRect.top / scrollableHeight;
+    progress = Math.max(0, Math.min(1, progress));
+
+    positionScrollPromptToVideo();
+
+    // Phase 1 — scroll-scrub the opening movie exactly as before.
+    if (progress < VIDEO_PORTION) {
+      body.classList.remove('video-ended', 'intro-zooming', 'intro-blackout', 'intro-content', 'intro-fading');
+      if (scrollEnterPrompt) scrollEnterPrompt.style.opacity = '1';
+      if (introBlackTransition) introBlackTransition.style.opacity = '0';
+      const introIcon = document.querySelector('.persistent-icon-layer');
+      const introLayers = document.querySelector('.story-layers-wrapper');
+      if (introIcon) introIcon.style.opacity = '';
+      if (introLayers) introLayers.style.opacity = '';
+      imageLayer.style.visibility = 'visible';
+
+      const heroProgress = progress / VIDEO_PORTION;
+
+      videoLayer.style.opacity = '1';
+      videoLayer.style.transform = 'scale(1) translateZ(0)';
+      videoLayer.style.filter = 'none';
+      imageLayer.style.opacity = '0';
+      targetTime = heroProgress * duration;
+
+      layers.forEach(layer => layer.classList.remove('active', 'past'));
+
+    // Phase 2 — enter the final frame / doorway.
+    } else if (progress < ZOOM_END) {
+      body.classList.remove('video-ended', 'intro-blackout', 'intro-content', 'intro-fading');
+      body.classList.add('intro-zooming');
+      if (scrollEnterPrompt) scrollEnterPrompt.style.opacity = '0';
+
+      const zoomProgress = (progress - VIDEO_PORTION) / (ZOOM_END - VIDEO_PORTION);
+      const easedZoom = 1 - Math.pow(1 - zoomProgress, 3);
+      const zoomScale = 1 + easedZoom * 2.55;
+      const zoomFade = Math.max(0, (easedZoom - 0.58) / 0.42);
+
+      videoLayer.style.opacity = `${1 - zoomFade}`;
+      videoLayer.style.transform = `scale(${zoomScale}) translateZ(0)`;
+      videoLayer.style.filter = `blur(${zoomFade * 1.5}px)`;
+      imageLayer.style.opacity = '0';
+
+      if (introBlackTransition) introBlackTransition.style.opacity = String(zoomFade * 0.9);
+      layers.forEach(layer => layer.classList.remove('active', 'past'));
+
+    // Phase 3 — hold a true pitch-black frame.
+    } else if (progress < BLACK_END) {
+      body.classList.remove('video-ended', 'intro-zooming', 'intro-content', 'intro-fading');
+      body.classList.add('intro-blackout');
+
+      videoLayer.style.opacity = '0';
+      videoLayer.style.transform = 'scale(3.55) translateZ(0)';
+      videoLayer.style.filter = 'blur(2px)';
+      imageLayer.style.opacity = '0';
+      if (introBlackTransition) introBlackTransition.style.opacity = '1';
+      layers.forEach(layer => layer.classList.remove('active', 'past'));
+
+    // Phase 4 — reveal the hero/content from black.
+    } else {
+      body.classList.remove('video-ended', 'intro-zooming', 'intro-blackout');
+      body.classList.add('intro-content');
+
+      const storyProgress = Math.max(0, Math.min(1, (progress - BLACK_END) / (1 - BLACK_END)));
+      const reveal = Math.min(1, storyProgress / 0.16);
+      const easedReveal = 1 - Math.pow(1 - reveal, 3);
+
+      videoLayer.style.opacity = '0';
+      videoLayer.style.transform = 'scale(3.55) translateZ(0)';
+      videoLayer.style.filter = 'blur(2px)';
+
+      /* Keep the post-transition canvas pure black. The asset1 image is not shown here. */
+      imageLayer.style.opacity = '0';
+      imageLayer.style.visibility = 'hidden';
+
+      if (introBlackTransition) introBlackTransition.style.opacity = '0';
+
+      const introFadeStart = 0.70;
+      const introFade = Math.max(0, Math.min(1, (storyProgress - introFadeStart) / (1 - introFadeStart)));
+      const introOpacity = 1 - (introFade * introFade);
+      const icon = document.querySelector('.persistent-icon-layer');
+      const layerWrapper = document.querySelector('.story-layers-wrapper');
+
+      // Icon entrance: rather than popping in at full opacity, let it settle
+      // in from a soft blur with a gentle upward drift, then fade out later
+      // using the same curve as everything else.
+      const iconEntrance = easedReveal;
+      const iconVisibility = iconEntrance * introOpacity;
+      if (icon) {
+        const settle = 1 - iconEntrance;
+        icon.style.opacity = String(iconVisibility);
+        icon.style.transform = `translateY(${settle * 26}px) scale(${0.93 + iconEntrance * 0.07})`;
+        icon.style.filter = `blur(${settle * 9}px)`;
+      }
+      if (layerWrapper) layerWrapper.style.opacity = String(introOpacity);
+
+      // Let the icon settle first, then bring the text layers in — avoids the
+      // two elements arriving on top of each other.
+      const layerStart = Math.min(1, Math.max(0, (storyProgress - 0.09)) / 0.22);
+      const layerProgressRaw = layerStart * totalLayers;
+      const activeIndex = Math.min(Math.floor(layerProgressRaw), totalLayers - 1);
+
+      layers.forEach((layer, idx) => {
+        if (idx === activeIndex) {
+          layer.classList.add('active'); layer.classList.remove('past');
+        } else if (idx < activeIndex) {
+          layer.classList.remove('active'); layer.classList.add('past');
+        } else {
+          layer.classList.remove('active'); layer.classList.remove('past');
+        }
+      });
+
+      // Intro artwork fades away near the end of this section; the next chapter then takes over.
+    }
+
+    if (isMobile) return;
+
+    const aboutRect = aboutSection.getBoundingClientRect();
+    const aboutScrollableHeight = aboutSection.offsetHeight - window.innerHeight;
+    
+    if (aboutRect.top <= 0 && aboutRect.bottom >= window.innerHeight) {
+      let aboutProgress = -aboutRect.top / aboutScrollableHeight;
+      aboutProgress = Math.max(0, Math.min(1, aboutProgress));
+
+      // Pan the skyline left-to-right as the chapters scroll by.
+      if (skylineImg) {
+        const pan = -aboutProgress * 26; // percent
+        skylineImg.style.setProperty('--skyline-pan', pan + '%');
+      }
+
+      const totalBlocks = storyBlocks.length;
+      const currentBlockIndex = Math.min(Math.floor(aboutProgress * totalBlocks), totalBlocks - 1);
+
+      storyBlocks.forEach((block, idx) => {
+        block.classList.remove('active-chapter', 'past-chapter');
+        if (idx === currentBlockIndex) {
+          block.classList.add('active-chapter');
+        } else if (idx < currentBlockIndex) {
+          block.classList.add('past-chapter');
+        }
+      });
+    }
+  }
+
+  function tick() {
+    currentScrollY += (targetScrollY - currentScrollY) * easeFactor;
+
+    if (ready) {
+      currentTime += (targetTime - currentTime) * (isMobile ? 0.22 : 0.14);
+      if (Math.abs(targetTime - currentTime) < 0.01) currentTime = targetTime;
+      drawFrame(currentTime);
+
+      tiltX += (tiltTX - tiltX) * 0.06;
+      tiltY += (tiltTY - tiltY) * 0.06;
+      if (!isMobile && !reduceMotion) {
+        canvas.style.transform = `perspective(1400px) rotateX(${(-tiltX * 2.4).toFixed(3)}deg) rotateY(${(tiltY * 3.2).toFixed(3)}deg) translate3d(${(-tiltY * 10).toFixed(2)}px, ${(-tiltX * 8).toFixed(2)}px, 0)`;
+      }
+    }
+
+    updateAnimations(currentScrollY);
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  let snapTimer = null;
+  let isSnapping = false;
+
+  function getSnapPoints() {
+    const points = [0];
+    const storyTop = storyContainer.offsetTop;
+    const storyHeight = storyContainer.offsetHeight;
+    points.push(storyTop + storyHeight);
+
+    const aboutTop = aboutSection.offsetTop;
+    const aboutHeight = aboutSection.offsetHeight;
+    const totalBlocks = storyBlocks.length || 1;
+    for (let i = 0; i < totalBlocks; i++) {
+      points.push(aboutTop + ((i + 0.5) / totalBlocks) * aboutHeight);
+    }
+    points.push(aboutTop + aboutHeight);
+    return points;
+  }
+
+  function animateScrollTo(target, duration) {
+    isSnapping = true;
+    const start = window.scrollY;
+    const distance = target - start;
+    const startTime = performance.now();
+
+    function step(now) {
+      const t = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const y = start + distance * eased;
+      window.scrollTo(0, y);
+      targetScrollY = y;
+      if (t < 1 && isSnapping) {
+        requestAnimationFrame(step);
+      } else {
+        isSnapping = false;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function snapToNearest() {
+    if (isSnapping) return;
+    const points = getSnapPoints();
+    const current = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (current <= 2 || current >= maxScroll - 2) return;
+
+    let nearest = points[0], minDist = Infinity;
+    points.forEach(p => {
+      const d = Math.abs(p - current);
+      if (d < minDist) { minDist = d; nearest = p; }
+    });
+
+    if (minDist > 6 && minDist < window.innerHeight * 0.85) {
+      animateScrollTo(nearest, 950);
+    }
+  }
+
+  function scheduleSnap() {
+    if (isSnapping) return;
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(snapToNearest, 160);
+  }
+
+  if (isMobile && 'IntersectionObserver' in window) {
+    const chapterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+          entry.target.classList.add('active-chapter');
+          entry.target.classList.remove('past-chapter');
+        } else if (entry.boundingClientRect.top < 0) {
+          entry.target.classList.add('past-chapter');
+        }
+      });
+    }, { threshold: [0, 0.55, 1] });
+    storyBlocks.forEach(block => chapterObserver.observe(block));
+  }
+
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('navLinks');
+  btn.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+</script>
+
+
+</body></html>
