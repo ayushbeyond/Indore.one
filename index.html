@@ -925,8 +925,12 @@
   // ---- Frame sequence: 120 watermark-free stills drawn to canvas.
   // Seeking an MP4 on scroll stutters (keyframes every 12 frames);
   // painting stills is frame-accurate in both directions, on every device.
-  const FRAME_COUNT = 120;
-  const frameSrc = i => `frames/${String(i + 1).padStart(3, '0')}.webp`;
+  const FRAME_COUNT = 240;
+  const FRAME_DIR = (isMobile || window.innerWidth < 900) ? 'frames-m' : 'frames';
+  const frameSrc = i => `${FRAME_DIR}/${String(i + 1).padStart(3, '0')}.webp`;
+  // The opening plays this many frames on its own when the page loads, like a film.
+  const INTRO_FRAMES = 48;
+  let introStart = 0, introDone = false;
   const frames = new Array(FRAME_COUNT);
   let loadedCount = 0, ready = false;
   const preloaderWord = document.getElementById('preloaderWord');
@@ -941,19 +945,29 @@
       img.src = frameSrc(i);
     });
   }
-  // First frame, then a coarse pass (every 8th) so scrubbing works early, then the rest.
+  // Load order: the auto-played opening first, then every 6th frame so scrubbing
+  // works early, then everything else.
   (async () => {
     await loadFrame(0);
     ready = true; resizeCanvas(); drawFrame(0);
-    const order = [];
-    for (let i = 8; i < FRAME_COUNT; i += 8) order.push(i);
-    for (let i = 1; i < FRAME_COUNT; i++) if (i % 8) order.push(i);
+    const seen = new Set([0]), order = [];
+    const add = i => { if (i < FRAME_COUNT && !seen.has(i)) { seen.add(i); order.push(i); } };
+    for (let i = 1; i <= INTRO_FRAMES; i++) add(i);
+    for (let i = 0; i < FRAME_COUNT; i += 6) add(i);
+    for (let i = 0; i < FRAME_COUNT; i++) add(i);
     let next = 0;
-    const worker = async () => { while (next < order.length) { await loadFrame(order[next++]); if (preloaderWord) preloaderWord.textContent = `Loading Indore · ${Math.round(loadedCount / FRAME_COUNT * 100)}%`; if (loadedCount >= 24) hidePreloader(); } };
-    await Promise.all([worker(), worker(), worker(), worker()]);
-    hidePreloader();
+    const startIntro = () => { if (!introStart) { introStart = performance.now(); hidePreloader(); } };
+    const worker = async () => {
+      while (next < order.length) {
+        await loadFrame(order[next++]);
+        if (preloaderWord) preloaderWord.textContent = `Loading Indore · ${Math.round(loadedCount / FRAME_COUNT * 100)}%`;
+        if (loadedCount >= INTRO_FRAMES + 1) startIntro();
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+    startIntro();
   })();
-  setTimeout(hidePreloader, isMobile ? 4500 : 3000);
+  setTimeout(() => { hidePreloader(); if (!introStart) introStart = performance.now(); }, isMobile ? 5000 : 3500);
 
   function nearestLoaded(i, dir) {
     for (let k = 0; k < FRAME_COUNT; k++) {
@@ -984,7 +998,7 @@
   // Cross-fades between neighbouring stills so 12 fps reads as continuous motion.
   function drawFrame(pos) {
     pos = Math.max(0, Math.min(FRAME_COUNT - 1, pos));
-    const key = Math.round(pos * 40);
+    const key = Math.round(pos * 24);
     if (key === lastDrawn) return;
     lastDrawn = key;
     const i = Math.floor(pos), f = pos - i;
@@ -1006,6 +1020,14 @@
   }
 
   let targetTime = 0, currentTime = 0;
+  // 0 → INTRO_FRAMES over 2.6 s after load, eased; instant when motion is reduced.
+  function introPos() {
+    if (reduceMotion) return INTRO_FRAMES;
+    if (!introStart) return 0;
+    const t = Math.min(1, (performance.now() - introStart) / 2600);
+    if (t >= 1) introDone = true;
+    return INTRO_FRAMES * (1 - Math.pow(1 - t, 3));
+  }
   const duration = FRAME_COUNT - 1;
   const VIDEO_PORTION = 0.50;
   const ZOOM_END = 0.64;
@@ -1065,7 +1087,7 @@
       videoLayer.style.transform = 'scale(1) translateZ(0)';
       videoLayer.style.filter = 'none';
       imageLayer.style.opacity = '0';
-      targetTime = heroProgress * duration;
+      targetTime = introPos() + heroProgress * (duration - INTRO_FRAMES);
 
       layers.forEach(layer => layer.classList.remove('active', 'past'));
 
@@ -1190,14 +1212,18 @@
     currentScrollY += (targetScrollY - currentScrollY) * easeFactor;
 
     if (ready) {
-      currentTime += (targetTime - currentTime) * (isMobile ? 0.22 : 0.14);
+      currentTime += (targetTime - currentTime) * (introDone ? (isMobile ? 0.22 : 0.14) : 0.5);
       if (Math.abs(targetTime - currentTime) < 0.01) currentTime = targetTime;
       drawFrame(currentTime);
 
       tiltX += (tiltTX - tiltX) * 0.06;
       tiltY += (tiltTY - tiltY) * 0.06;
-      if (!isMobile && !reduceMotion) {
-        canvas.style.transform = `perspective(1400px) rotateX(${(-tiltX * 2.4).toFixed(3)}deg) rotateY(${(tiltY * 3.2).toFixed(3)}deg) translate3d(${(-tiltY * 10).toFixed(2)}px, ${(-tiltX * 8).toFixed(2)}px, 0)`;
+      if (!reduceMotion) {
+        // A slow push-in while the visitor waits at the top keeps the frame alive.
+        const idle = window.scrollY < 4 && introDone ? (performance.now() - introStart - 2600) / 1000 : 0;
+        const breathe = 1 + Math.min(idle, 30) * 0.0016 + Math.sin(idle * 0.9) * 0.002;
+        const rx = isMobile ? 0 : -tiltX * 2.4, ry = isMobile ? 0 : tiltY * 3.2;
+        canvas.style.transform = `perspective(1400px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) translate3d(${(isMobile ? 0 : -tiltY * 10).toFixed(2)}px, ${(isMobile ? 0 : -tiltX * 8).toFixed(2)}px, 0) scale(${breathe.toFixed(4)})`;
       }
     }
 
