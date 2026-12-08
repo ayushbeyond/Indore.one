@@ -51,7 +51,8 @@ h2{font-size:clamp(36px,6vw,52px);color:var(--gold2)}
 #gate.open{background:transparent;transition:background 1s 1s}
 .seal{position:relative;z-index:2;text-align:center;transition:opacity .6s,transform .8s}
 #gate.open .seal{opacity:0;transform:scale(1.4)}
-.seal-btn{width:190px;height:190px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 40% 35%,#B33A2C,#6E1414 60%,#430A0A);color:var(--gold2);font:500 54px/1 Cormorant,serif;cursor:pointer;box-shadow:0 0 0 10px rgba(212,165,90,.12),0 20px 60px rgba(0,0,0,.6);display:grid;place-items:center;margin:0 auto 22px;animation:pulse 2.6s ease-in-out infinite}
+.seal-btn{width:190px;height:190px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 40% 35%,#B33A2C,#6E1414 60%,#430A0A);color:var(--gold2);font:500 54px/1 Cormorant,serif;cursor:pointer;box-shadow:0 0 0 10px rgba(212,165,90,.12),0 20px 60px rgba(0,0,0,.6);display:grid;place-content:center;margin:0 auto 22px;animation:pulse 2.6s ease-in-out infinite}
+.seal-btn img{width:138px;height:auto;margin:0 auto -2px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 .seal-btn small{display:block;font:400 11px Jost;letter-spacing:.3em;margin-top:6px}
 .seal-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:6px}
 @keyframes pulse{50%{box-shadow:0 0 0 18px rgba(212,165,90,.06),0 20px 60px rgba(0,0,0,.6)}}
@@ -60,7 +61,8 @@ h2{font-size:clamp(36px,6vw,52px);color:var(--gold2)}
 /* ---- nav ---- */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px max(4vw,14px);background:linear-gradient(#1B0607ee,#1B060700);transition:background .3s}
 nav.solid{background:rgba(27,6,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.mono{font:500 24px Cormorant,serif;color:var(--gold2);text-decoration:none;white-space:nowrap}
+.mono{display:block;text-decoration:none;flex:none}
+.mono img{height:48px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
 .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .links a{flex:none;text-decoration:none;font-size:14px;padding:10px 12px;color:var(--soft);border-radius:999px}
 .links a:hover{color:var(--gold2)}
@@ -75,7 +77,8 @@ nav.solid{background:rgba(27,6,7,.92);backdrop-filter:blur(8px);border-bottom:1p
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding-top:90px;max-width:1180px;margin:0 auto}
 .hero .txt{text-align:center}
 .shloka{font-family:"Tiro Devanagari Hindi",serif;color:var(--gold);font-size:20px;margin-bottom:18px}
-.names{font-size:clamp(68px,11vw,132px);line-height:.9;font-weight:400}
+.heromark{width:min(260px,70vw);height:auto;margin:0 auto 14px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(255,180,90,.12))}
+.names{font-size:clamp(60px,9.5vw,116px);line-height:.9;font-weight:400}
 .names .amp{display:block;font-style:italic;font-size:.5em;line-height:1.1;color:var(--gold)}
 .date{font:400 15px Jost;letter-spacing:.3em;text-transform:uppercase;margin-top:8px}
 .place{font-family:Cormorant,serif;font-style:italic;font-size:22px;color:var(--soft)}
@@ -95,7 +98,7 @@ nav.solid{background:rgba(27,6,7,.92);backdrop-filter:blur(8px);border-bottom:1p
 .letter{max-width:760px;margin:0 auto;background:var(--ivory);color:#4a1a12;border-radius:6px;padding:clamp(36px,6vw,72px) clamp(22px,6vw,80px);text-align:center;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .letter::before{content:"";position:absolute;inset:12px;border:1px solid #c99a4b;border-radius:3px;pointer-events:none}
 .letter::after{content:"";position:absolute;inset:18px;border:1px solid rgba(201,154,75,.45);pointer-events:none}
-.letter .swing{width:min(230px,60%);height:auto;margin:0 auto 10px}
+.letter .swing{width:min(300px,72%);height:auto;margin:0 auto 10px}
 .letter .k{color:#9B2320}
 .letter h2{color:#7A1E18;font-size:clamp(40px,7vw,64px);margin:12px 0}
 .letter p{font-family:Cormorant,serif;font-size:clamp(20px,2.6vw,24px);line-height:1.45;margin:14px 0}
@@ -182,7 +185,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
   <div class="door l"><svg><use href="#doorart"/></svg></div>
   <div class="door r"><svg><use href="#doorart"/></svg></div>
   <div class="seal">
-    <button class="seal-btn" id="openBtn" aria-label="Open the invitation">A&nbsp;N<small>OPEN</small></button>
+    <button class="seal-btn" id="openBtn" aria-label="Open the invitation"><img src="assets/mark.webp" alt="" width="737" height="480"><small>OPEN</small></button>
     <p>You are invited to the wedding of Ayush &amp; Navya</p>
   </div>
 </div>
@@ -190,7 +193,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
 <audio id="music" src="assets/score.mp3" loop preload="auto"></audio>
 
 <nav id="nav">
-  <a class="mono" href="#top">A &amp; N</a>
+  <a class="mono" href="#top" aria-label="Ayush &amp; Navya, back to top"><img src="assets/mark.webp" alt="" width="737" height="480"></a>
   <div class="links"><a href="#invitation">Invitation</a><a href="#couple">The couple</a><a href="#celebrations">Celebrations</a><a href="#venue">Venue</a></div>
   <button class="iconbtn off" id="mute" aria-label="Play music"><span class="bars"><i></i><i></i><i></i></span></button>
 </nav>
@@ -198,6 +201,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
 <header class="hero band" id="top">
   <div class="txt">
     <div class="shloka">॥ ॐ श्री गणेशाय नमः ॥</div>
+    <img class="heromark" src="assets/mark.webp" alt="Ayush &amp; Navya monogram: gold A and N letters with a peacock, flute and lotus" width="737" height="480">
     <div class="kicker">The wedding of</div>
     <h1 class="names goldtext">Ayush<span class="amp">&amp;</span>Navya</h1>
     <div class="orn"><i></i></div>
@@ -214,7 +218,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
 
 <section class="band" id="invitation">
   <div class="letter rv">
-    <img class="swing" src="assets/swing.webp" alt="Illustrated swing with the Navya &amp; Ayush monogram" width="600" height="686" loading="lazy">
+    <img class="swing" src="assets/monogram.webp" alt="Navya &amp; Ayush monogram" width="900" height="793" loading="lazy">
     <div class="kicker k">With the blessings of our families</div>
     <h2>You are invited</h2>
     <p>We cordially invite you to grace the occasion with your presence at the wedding ceremony of</p>
