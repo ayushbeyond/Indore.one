@@ -11,10 +11,10 @@
 <meta property="og:url" content="https://indore.one/ayushwedsnavya/">
 <meta property="og:title" content="Ayush weds Navya · #NavYug">
 <meta property="og:description" content="You are invited · 18 &amp; 19 January 2027 · DLF Gardencity, City Club Indore">
-<meta property="og:image" content="https://indore.one/ayushwedsnavya/assets/og.jpg">
+<meta property="og:image" content="https://indore.one/ayushwedsnavya/assets/og-v2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://indore.one/ayushwedsnavya/assets/og.jpg">
+<meta name="twitter:image" content="https://indore.one/ayushwedsnavya/assets/og-v2.jpg">
 <link rel="icon" href="assets/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -52,10 +52,10 @@ h2{font-size:clamp(36px,6vw,52px);color:var(--gold2)}
 .door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#1B0607;transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
 .door.l{left:0;transform-origin:left center;border-right:1px solid rgba(246,223,164,.55)}
 .door.r{right:0;transform-origin:right center;border-left:1px solid rgba(246,223,164,.55)}
-.door .art{position:absolute;top:0;bottom:0;width:200%;background:url(assets/gate.webp) center 62%/cover}
+.door .art{position:absolute;top:0;bottom:0;width:200%;background:url(assets/gate.webp) center 72%/cover}
 .door.l .art{left:0}.door.r .art{right:0}
-.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,2,3,.55),rgba(13,2,3,.1) 35%,rgba(13,2,3,.25) 70%,rgba(13,2,3,.8)),radial-gradient(70% 42% at var(--cx) 44%,rgba(13,2,3,.82),transparent 78%)}
-@media(min-aspect-ratio:1/1){.door .art{background-position:center 88%}.door::after{background:linear-gradient(180deg,rgba(13,2,3,.6),rgba(13,2,3,.2) 40%,rgba(13,2,3,.35) 80%,rgba(13,2,3,.85)),radial-gradient(55% 60% at var(--cx) 44%,rgba(13,2,3,.85),transparent 80%)}}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,2,3,.35),rgba(13,2,3,0) 30%,rgba(13,2,3,.15) 62%,rgba(13,2,3,.75)),radial-gradient(60% 34% at var(--cx) 40%,rgba(13,2,3,.55),transparent 78%)}
+@media(min-aspect-ratio:1/1){.door .art{background-position:center 64%}.door::after{background:linear-gradient(180deg,rgba(13,2,3,.6),rgba(13,2,3,.2) 40%,rgba(13,2,3,.35) 80%,rgba(13,2,3,.85)),radial-gradient(55% 60% at var(--cx) 44%,rgba(13,2,3,.85),transparent 80%)}}
 .door.l::after{--cx:100%}.door.r::after{--cx:0%}
 .door::before{content:"";position:absolute;inset:14px;border:1px solid rgba(212,165,90,.55);z-index:1;pointer-events:none}
 .door.l::before{right:8px}.door.r::before{left:8px}
@@ -109,11 +109,31 @@ nav.solid{background:rgba(27,6,7,.92);backdrop-filter:blur(8px);border-bottom:1p
 .archline{position:absolute;inset:-14px -14px 0;width:calc(100% + 28px);height:calc(100% + 14px);overflow:visible;pointer-events:none}
 .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:var(--soft);letter-spacing:.2em}
 
+
+/* ---- save the date ---- */
+.std{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;max-width:1100px;margin:0 auto}
+.std .lead{text-align:center}
+.std .lead p{font-family:Cormorant,serif;font-style:italic;font-size:22px;color:var(--soft);max-width:420px;margin:14px auto 22px}
+.std .btns{justify-content:center}
+.tw{position:relative;width:min(440px,90vw);aspect-ratio:1080/1920;margin:0 auto;container-type:inline-size;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);border:1px solid var(--line)}
+.tw>img{position:absolute;inset:0;width:100%;height:100%}
+.paper{position:absolute;left:23%;right:23%;top:16.5%;height:40%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2F4A1E;font-family:Cormorant,serif;line-height:1.1}
+.paper .l{min-height:1.1em;white-space:nowrap}
+.paper .s1{font-size:6.2cqw;font-weight:500;letter-spacing:.02em}.paper .s1 em{color:#8E1F4E}
+.paper .s2{font-size:8.6cqw;font-style:italic;color:#8E1F4E;margin:3.4cqw 0 2.4cqw}
+.paper .s3{font-size:13cqw;font-weight:500;display:flex;align-items:flex-start;gap:2cqw}.paper .s3 sup{font-size:.36em;font-style:italic;margin-top:.3em}.paper .s3 i{width:1px;align-self:stretch;background:#2F4A1E;margin:0 1cqw}
+.paper .s4{font-size:4.4cqw;letter-spacing:.06em;margin-top:2.4cqw}
+.paper .s5{font-size:4cqw;letter-spacing:.08em;margin-top:2.6cqw}.paper .s5.b{margin-top:.8cqw}
+.paper .s6{font-size:3.9cqw;letter-spacing:.08em;color:#8E1F4E;margin-top:2cqw}
+.paper .typing::after{content:"";display:inline-block;width:.06em;height:.9em;background:currentColor;margin-left:.06em;vertical-align:-.08em;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:860px){.std{grid-template-columns:minmax(0,1fr)}}
+
 /* ---- letter ---- */
 .letter{max-width:760px;margin:0 auto;background:var(--ivory);color:#4a1a12;border-radius:6px;padding:clamp(36px,6vw,72px) clamp(22px,6vw,80px);text-align:center;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .letter::before{content:"";position:absolute;inset:12px;border:1px solid #c99a4b;border-radius:3px;pointer-events:none}
 .letter::after{content:"";position:absolute;inset:18px;border:1px solid rgba(201,154,75,.45);pointer-events:none}
-.letter .swing{width:min(300px,72%);height:auto;margin:0 auto 10px}
+.letter .swing{width:100%;max-width:520px;height:auto;margin:-8px auto 22px;border-radius:4px;-webkit-mask-image:radial-gradient(120% 100% at 50% 40%,#000 62%,transparent 100%);mask-image:radial-gradient(120% 100% at 50% 40%,#000 62%,transparent 100%)}
 .letter .k{color:#9B2320}
 .letter .vak{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(17px,2.2vw,20px);line-height:1.7;color:#9B2320;margin:0 0 18px}
 .letter h2{color:#7A1E18;font-size:clamp(40px,7vw,64px);margin:12px 0}
@@ -159,8 +179,8 @@ nav.solid{background:rgba(27,6,7,.92);backdrop-filter:blur(8px);border-bottom:1p
 
 /* ---- venue ---- */
 .venue{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;margin-top:40px}
-.vpic{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.vpic img{width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.vpic{position:relative;aspect-ratio:900/1048;max-width:520px;width:100%;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.vpic img{width:100%;height:100%;object-fit:cover}
 .vtxt h3{font-size:clamp(40px,6vw,60px);color:var(--gold2)}
 .vtxt .sub{font-family:Cormorant,serif;font-style:italic;font-size:24px;color:var(--soft);margin:4px 0 18px}
 .vtxt p{margin:6px 0}
@@ -174,8 +194,10 @@ nav.solid{background:rgba(27,6,7,.92);backdrop-filter:blur(8px);border-bottom:1p
 .btn:focus-visible,.iconbtn:focus-visible,.cal:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .err{font-size:14px;min-height:20px;margin-top:10px}
 
-footer{position:relative;text-align:center;padding:120px 18px 40px;overflow:hidden;isolation:isolate}
-footer .bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(27,6,7,.55) 40%,rgba(27,6,7,.85) 100%),url(assets/art-sky.webp) center 30%/cover}
+footer{position:relative;text-align:center;padding:110px 18px 40px;min-height:min(100svh,980px);display:flex;flex-direction:column;align-items:center;overflow:hidden;isolation:isolate}
+footer .bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(27,6,7,.5) 18%,rgba(27,6,7,.15) 45%,rgba(27,6,7,0) 70%,rgba(27,6,7,.75) 100%),url(assets/havan.webp) center bottom/cover}
+footer .kicker,footer .fam,footer .place{text-shadow:0 1px 10px rgba(27,6,7,.9)}
+.credit{margin-top:auto!important;padding-top:34px}
 footer .serif{font-size:clamp(40px,7vw,64px);color:var(--gold2)}
 footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin-top:6px}
 .credit{margin-top:34px;font-size:13px;color:rgba(241,219,166,.65)}
@@ -210,7 +232,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
 
 <nav id="nav">
   <a class="mono" href="#top" aria-label="Ayush &amp; Navya, back to top"><img src="assets/mark.webp" alt="" width="737" height="480"></a>
-  <div class="links"><a href="#invitation">Invitation</a><a href="#couple">The couple</a><a href="#celebrations">Celebrations</a><a href="#venue">Venue</a></div>
+  <div class="links"><a href="#savedate">Save the date</a><a href="#invitation">Invitation</a><a href="#couple">The couple</a><a href="#celebrations">Celebrations</a><a href="#venue">Venue</a></div>
   <button class="iconbtn off" id="mute" aria-label="Play music"><span class="bars"><i></i><i></i><i></i></span></button>
 </nav>
 
@@ -233,10 +255,35 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
   <div class="scrollcue">SCROLL</div>
 </header>
 
+<section class="band" id="savedate">
+  <div class="std">
+    <div class="lead rv">
+      <div class="kicker">Mark your calendar</div>
+      <h2>Save the date</h2>
+      <p>Two days of rituals, colour and music in Indore. We would love you there for every one of them.</p>
+      <div class="btns">
+        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ayush%20%26%20Navya%20%C2%B7%20Wedding%20festivities&amp;dates=20270118/20270120&amp;ctz=Asia/Kolkata&amp;location=City%20Club%2C%20DLF%20Gardencity%2C%20Indore&amp;details=%23NavYug">Add both days to calendar</a>
+      </div>
+    </div>
+    <div class="tw rv">
+      <img src="assets/savedate.webp" alt="Illustrated red typewriter with gold elephants, holding a torn paper save-the-date" width="900" height="1600" loading="lazy">
+      <div class="paper" id="paper" aria-label="Save the date: Ayush and Navya, 18 and 19 January 2027, DLF Gardencity, City Club, Indore">
+        <div class="l s1" aria-hidden="true">SAVE <em>the</em> DATE</div>
+        <div class="l s2" aria-hidden="true">Ayush &amp; Navya</div>
+        <div class="l s3" aria-hidden="true"><span>18<sup>th</sup></span><i></i><span>19<sup>th</sup></span></div>
+        <div class="l s4" aria-hidden="true">JANUARY&#8217;27</div>
+        <div class="l s5" aria-hidden="true">CITY CLUB</div>
+        <div class="l s5 b" aria-hidden="true">DLF GARDENCITY</div>
+        <div class="l s6" aria-hidden="true">INDORE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="invitation">
   <div class="bgart" style="background-image:url(assets/bg-letter.webp);--o:.28"></div>
   <div class="letter rv">
-    <img class="swing" src="assets/monogram.webp" alt="Navya &amp; Ayush monogram" width="900" height="793" loading="lazy">
+    <img class="swing" src="assets/hands.webp" alt="Watercolour of the couple's hennaed hands joined over a puja thali with rose petals and a diya" width="860" height="702" loading="lazy">
     <p class="vak">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
     <div class="kicker k">With the blessings of our families</div>
     <h2>You are invited</h2>
@@ -278,7 +325,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
   <div class="wrap">
     <div class="center"><div class="kicker rv">Where we celebrate</div><h2 class="rv">The venue</h2></div>
     <div class="venue">
-      <div class="vpic rv"><img src="assets/art-palace.webp" alt="Painted illustration of City Club at DLF Gardencity, framed by palace arches" loading="lazy"></div>
+      <div class="vpic rv"><img src="assets/venue.webp" alt="Illustrated entrance with floral arch, the Navya &amp; Ayush monogram sign and a Navya weds Ayush standee" width="900" height="1048" loading="lazy"></div>
       <div class="vtxt rv">
         <h3>City Club</h3>
         <div class="sub">DLF Gardencity, Indore</div>
@@ -351,6 +398,29 @@ function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));
   const v=[[Math.floor(s/86400),'days'],[Math.floor(s%86400/3600),'hours'],[Math.floor(s%3600/60),'min'],[s%60,'sec']];
   cd.innerHTML=v.map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}
 tick();setInterval(tick,1000);
+
+
+// typewriter: type each paper line in turn when the section comes into view
+{
+  const paper=document.getElementById('paper');
+  const lines=[...paper.querySelectorAll('.l')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    const store=lines.map(l=>l.innerHTML);
+    lines.forEach(l=>l.style.visibility='hidden');
+    const typeLine=(el,html,done)=>{
+      // walk text nodes so markup (em, sup) is kept
+      el.innerHTML=html;el.style.visibility='visible';
+      const nodes=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())nodes.push([n,n.textContent]);
+      nodes.forEach(([t])=>t.textContent='');el.classList.add('typing');
+      let i=0,j=0;const step=()=>{if(i>=nodes.length){el.classList.remove('typing');return done()}
+        const [t,full]=nodes[i];t.textContent=full.slice(0,++j);if(j>=full.length){i++;j=0}setTimeout(step,40+Math.random()*45)};step();
+    };
+    const run=(k=0)=>{if(k<lines.length)typeLine(lines[k],store[k],()=>setTimeout(()=>run(k+1),180))};
+    const twio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){twio.disconnect();setTimeout(run,500)}},{threshold:.45});
+    twio.observe(paper);
+  }
+}
 
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
