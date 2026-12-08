@@ -7,9 +7,15 @@
 <meta name="claude:search" content="An illustrated Indian wedding invitation website for Ayush and Navya. Guests open a carved palace door, see the couple in a gold arch, read the family invitation, browse each ceremony with its painted scene, theme colours and calendar links, find the venue. Maroon, gold and ivory, with falling petals and music.">
 <meta name="description" content="Ayush & Navya · Wedding festivities, 18 & 19 January 2027, DLF Gardencity, City Club Indore · #NavYug">
 <meta name="theme-color" content="#1B0607">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indore.one/ayushwedsnavya/">
 <meta property="og:title" content="Ayush weds Navya · #NavYug">
-<meta property="og:description" content="18 & 19 January 2027 · DLF Gardencity, City Club Indore">
-<meta property="og:image" content="assets/couple.webp">
+<meta property="og:description" content="You are invited · 18 &amp; 19 January 2027 · DLF Gardencity, City Club Indore">
+<meta property="og:image" content="https://indore.one/ayushwedsnavya/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://indore.one/ayushwedsnavya/assets/og.jpg">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
@@ -43,20 +49,29 @@ h2{font-size:clamp(36px,6vw,52px);color:var(--gold2)}
 
 /* ---- gate ---- */
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;perspective:1800px;background:#0d0203}
-.door{position:absolute;top:0;bottom:0;width:50%;background:#2A0A0B;transition:transform 1.8s cubic-bezier(.7,0,.2,1);box-shadow:inset 0 0 120px rgba(0,0,0,.6)}
-.door.l{left:0;transform-origin:left center;border-right:1px solid var(--line)}
-.door.r{right:0;transform-origin:right center;border-left:1px solid var(--line)}
-.door svg{position:absolute;inset:4% 8%;width:84%;height:92%}
+.door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#1B0607;transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
+.door.l{left:0;transform-origin:left center;border-right:1px solid rgba(246,223,164,.55)}
+.door.r{right:0;transform-origin:right center;border-left:1px solid rgba(246,223,164,.55)}
+.door .art{position:absolute;top:0;bottom:0;width:200%;background:url(assets/gate.webp) center 62%/cover}
+.door.l .art{left:0}.door.r .art{right:0}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,2,3,.55),rgba(13,2,3,.1) 35%,rgba(13,2,3,.25) 70%,rgba(13,2,3,.8)),radial-gradient(70% 42% at var(--cx) 44%,rgba(13,2,3,.82),transparent 78%)}
+@media(min-aspect-ratio:1/1){.door .art{background-position:center 88%}.door::after{background:linear-gradient(180deg,rgba(13,2,3,.6),rgba(13,2,3,.2) 40%,rgba(13,2,3,.35) 80%,rgba(13,2,3,.85)),radial-gradient(55% 60% at var(--cx) 44%,rgba(13,2,3,.85),transparent 80%)}}
+.door.l::after{--cx:100%}.door.r::after{--cx:0%}
+.door::before{content:"";position:absolute;inset:14px;border:1px solid rgba(212,165,90,.55);z-index:1;pointer-events:none}
+.door.l::before{right:8px}.door.r::before{left:8px}
 #gate.open .door.l{transform:rotateY(-105deg)}#gate.open .door.r{transform:rotateY(105deg)}
 #gate.open{background:transparent;transition:background 1s 1s}
-.seal{position:relative;z-index:2;text-align:center;transition:opacity .6s,transform .8s}
-#gate.open .seal{opacity:0;transform:scale(1.4)}
-.seal-btn{width:190px;height:190px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 40% 35%,#B33A2C,#6E1414 60%,#430A0A);color:var(--gold2);font:500 54px/1 Cormorant,serif;cursor:pointer;box-shadow:0 0 0 10px rgba(212,165,90,.12),0 20px 60px rgba(0,0,0,.6);display:grid;place-content:center;margin:0 auto 22px;animation:pulse 2.6s ease-in-out infinite}
-.seal-btn img{width:138px;height:auto;margin:0 auto -2px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
-.seal-btn small{display:block;font:400 11px Jost;letter-spacing:.3em;margin-top:6px}
-.seal-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:6px}
-@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(212,165,90,.06),0 20px 60px rgba(0,0,0,.6)}}
-.seal p{margin:0 auto;max-width:300px;padding:0 20px;text-wrap:balance;font-family:Cormorant,serif;font-style:italic;font-size:22px;color:var(--soft)}
+.seal{position:relative;z-index:2;text-align:center;transition:opacity .6s,transform .8s;margin-top:-6vh}
+#gate.open .seal{opacity:0;transform:scale(1.25)}
+.seal-logo{display:block;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;width:min(400px,78vw);filter:drop-shadow(0 18px 40px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(255,190,100,.18))}
+.seal-logo img{width:100%;height:auto}
+.seal p{margin:14px auto 0;max-width:320px;padding:0 20px;text-wrap:balance;font-family:Cormorant,serif;font-style:italic;font-size:22px;color:var(--ivory);text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.open-btn{margin-top:22px;min-height:50px;padding:0 30px;border-radius:999px;border:1px solid var(--gold2);background:radial-gradient(circle at 40% 30%,#B33A2C,#6E1414 70%);color:var(--gold2);font:500 13px Jost,sans-serif;letter-spacing:.3em;cursor:pointer;animation:pulse 2.6s ease-in-out infinite;box-shadow:0 0 0 8px rgba(212,165,90,.14),0 14px 40px rgba(0,0,0,.6)}
+.open-btn:focus-visible,.seal-logo:focus-visible{outline:2px solid var(--gold2);outline-offset:6px}
+@keyframes pulse{50%{box-shadow:0 0 0 16px rgba(212,165,90,.05),0 14px 40px rgba(0,0,0,.6)}}
+/* illustrated section grounds */
+.band,footer{isolation:isolate}
+.bgart{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:center/cover no-repeat;opacity:var(--o,.2);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);pointer-events:none}
 
 /* ---- nav ---- */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px max(4vw,14px);background:linear-gradient(#1B0607ee,#1B060700);transition:background .3s}
@@ -179,15 +194,15 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
 <clipPath id="archclip" clipPathUnits="objectBoundingBox"><path d="M0 1V.42C0 .2.4.13.5 0 .6.13 1 .2 1 .42V1z"/></clipPath>
 <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".5" stop-color="#D4A55A"/><stop offset="1" stop-color="#9C6B2C"/></linearGradient>
 <symbol id="archline" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M7 100V42.6C7 22 42 14.5 50 2 58 14.5 93 22 93 42.6V100" fill="none" stroke="url(#gg)" stroke-width=".9" vector-effect="non-scaling-stroke"/><path d="M1 100V41C1 18 39 10 50-3 61 10 99 18 99 41V100" fill="none" stroke="#D4A55A" stroke-opacity=".5" stroke-width=".6" vector-effect="non-scaling-stroke"/></symbol>
-<symbol id="doorart" viewBox="0 0 200 460"><g fill="none" stroke="#D4A55A" stroke-opacity=".55"><rect x="8" y="8" width="184" height="444" rx="4"/><path d="M24 440V150C24 90 80 70 100 26c20 44 76 64 76 124v290z"/><path d="M40 430V156c0-48 44-66 60-104 16 38 60 56 60 104v274z" stroke-opacity=".35"/><circle cx="100" cy="220" r="46"/><circle cx="100" cy="220" r="30" stroke-opacity=".35"/><path d="M100 174l8 30 30 16-30 16-8 30-8-30-30-16 30-16z"/><path d="M48 300h104M48 330h104M48 360h104M48 390h104" stroke-opacity=".25"/></g></symbol>
 </defs></svg>
 
 <div id="gate" role="dialog" aria-label="Open the invitation">
-  <div class="door l"><svg><use href="#doorart"/></svg></div>
-  <div class="door r"><svg><use href="#doorart"/></svg></div>
+  <div class="door l"><div class="art"></div></div>
+  <div class="door r"><div class="art"></div></div>
   <div class="seal">
-    <button class="seal-btn" id="openBtn" aria-label="Open the invitation"><img src="assets/mark.webp" alt="" width="737" height="480"><small>OPEN</small></button>
+    <button class="seal-logo" id="logoBtn" aria-label="Open the invitation"><img src="assets/monogram.webp" alt="Navya &amp; Ayush monogram" width="900" height="793"></button>
     <p>You are invited to the wedding of Ayush &amp; Navya</p>
+    <button class="open-btn" id="openBtn">OPEN THE INVITATION</button>
   </div>
 </div>
 <canvas id="petals" aria-hidden="true"></canvas>
@@ -200,6 +215,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
 </nav>
 
 <header class="hero band" id="top">
+  <div class="bgart" style="background-image:url(assets/art-palace.webp);--o:.16;background-position:center 30%"></div>
   <div class="txt">
     <div class="shloka">॥ ॐ श्री गणेशाय नमः ॥</div>
     <img class="heromark" src="assets/mark.webp" alt="Ayush &amp; Navya monogram: gold A and N letters with a peacock, flute and lotus" width="737" height="480">
@@ -218,6 +234,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
 </header>
 
 <section class="band" id="invitation">
+  <div class="bgart" style="background-image:url(assets/bg-letter.webp);--o:.28"></div>
   <div class="letter rv">
     <img class="swing" src="assets/monogram.webp" alt="Navya &amp; Ayush monogram" width="900" height="793" loading="lazy">
     <p class="vak">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
@@ -235,6 +252,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
 </section>
 
 <section class="band" id="couple">
+  <div class="bgart" style="background-image:url(assets/art-wedding.webp);--o:.3;background-position:center 70%"></div>
   <div class="wrap center">
     <div class="kicker rv">Where forever begins</div>
     <h2 class="rv">The couple</h2>
@@ -246,7 +264,8 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
   </div>
 </section>
 
-<section class="band" id="celebrations" style="background:linear-gradient(180deg,transparent,#2A0A0B 12%,#2A0A0B 88%,transparent)">
+<section class="band" id="celebrations">
+  <div class="bgart" style="background-image:url(assets/art-sangeet.webp);--o:.3"></div>
   <div class="wrap">
     <div class="center"><div class="kicker rv">Wedding festivities</div><h2 class="rv">Celebrations</h2></div>
     <div id="days"></div>
@@ -255,6 +274,7 @@ footer .fam{font-family:Cormorant,serif;font-size:24px;color:var(--ivory);margin
 
 
 <section class="band" id="venue">
+  <div class="bgart" style="background-image:url(assets/art-mehendi.webp);--o:.14"></div>
   <div class="wrap">
     <div class="center"><div class="kicker rv">Where we celebrate</div><h2 class="rv">The venue</h2></div>
     <div class="venue">
@@ -317,7 +337,8 @@ document.getElementById('days').innerHTML=DAYS.map((d,i)=>`<div class="day"><div
 const gate=document.getElementById('gate'),music=document.getElementById('music'),mute=document.getElementById('mute');
 const setMusic=on=>{mute.classList.toggle('off',!on);mute.setAttribute('aria-label',on?'Pause music':'Play music')};
 function play(){music.volume=.55;const p=music.play();if(p)p.then(()=>setMusic(true)).catch(()=>setMusic(false))}
-document.getElementById('openBtn').addEventListener('click',()=>{gate.classList.add('open');document.body.classList.remove('locked');play();setTimeout(()=>gate.remove(),2600)});
+const openGate=()=>{if(gate.classList.contains('open'))return;gate.classList.add('open');document.body.classList.remove('locked');play();setTimeout(()=>gate.remove(),2600)};
+document.getElementById('openBtn').addEventListener('click',openGate);document.getElementById('logoBtn').addEventListener('click',openGate);
 mute.addEventListener('click',()=>{if(music.paused)play();else{music.pause();setMusic(false)}});
 
 // nav
