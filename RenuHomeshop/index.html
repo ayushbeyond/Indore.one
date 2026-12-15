@@ -18,29 +18,29 @@
 <link rel="icon" href="a/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="a/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, trusted didi-next-door shop, not a mega-store
    IDEA: the poster come alive: cream shelf, navy arch, orange ribbon, soft tiles
    MARK: a home holding Ganesh ji (ears, trunk, tilak): shubh-labh for every ghar
-   COLOUR+TYPE: cream field, deep navy, saffron orange; Poppins + Mukta */
-:root{--cr:#FBF6EE;--cr2:#F4EADB;--nv:#1D2B5C;--nv2:#141F45;--or:#E8601C;--or2:#C94E12;--pe:#FCE3D0;--ink:#1B2240;--mute:#5B6280;--wa:#1FAF5A;color-scheme:light}
+   COLOUR+TYPE: cream field, deep navy, saffron orange; Fraunces (display) + Plus Jakarta Sans (UI) + Mukta (Hindi) */
+:root{--cr:#FBF6EE;--cr2:#F4EADB;--nv:#0E1A4A;--nv2:#0A1236;--or:#F0641E;--or2:#C94E12;--pe:#FCE3D0;--ink:#1B2240;--mute:#5B6280;--wa:#1FAF5A;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--cr);color:var(--ink);font:17px/1.6 Mukta,Poppins,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--cr);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",Mukta,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:Poppins,Mukta,sans-serif;line-height:1.12;margin:0;text-wrap:balance;font-weight:800;color:var(--nv)}
+h1,h2,h3{font-family:Fraunces,Mukta,serif;line-height:1.12;margin:0;text-wrap:balance;font-weight:800;color:var(--nv)}
 h2{font-size:clamp(30px,4.4vw,48px)}
 h3{font-size:20px;font-weight:700}
 .hi{font-family:Mukta,sans-serif;font-weight:800}
 p{margin:0}
 .wrap{max-width:1200px;margin:0 auto}
 .band{padding:clamp(56px,8vw,104px) max(5vw,18px);position:relative}
-.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;font:700 14px/1 Poppins;letter-spacing:.16em;color:var(--nv);text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;font:700 14px/1 "Plus Jakarta Sans";letter-spacing:.16em;color:var(--nv);text-transform:uppercase}
 .eyebrow::before,.eyebrow::after{content:"";height:2px;width:48px;background:currentColor;opacity:.5}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--or);display:inline-block}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 17px/1 Poppins,Mukta,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 17px/1 "Plus Jakarta Sans",Mukta,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{width:22px;height:22px;flex:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
@@ -51,10 +51,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:
 nav{position:sticky;top:0;z-index:30;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(29,43,92,.08)}
 nav .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,18px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:50px;height:50px}
-.brand b{display:block;font:800 22px/1 Poppins;color:var(--nv);letter-spacing:-.01em}
+.brand img{height:66px;width:auto}
+.brand b{display:block;font:800 22px/1 "Plus Jakarta Sans";color:var(--nv);letter-spacing:-.01em}
 .brand b span{color:var(--or)}
-.brand small{display:block;font:600 10.5px/1 Poppins;letter-spacing:.18em;color:var(--mute);margin-top:6px}
+.brand small{display:block;font:600 10.5px/1 "Plus Jakarta Sans";letter-spacing:.18em;color:var(--mute);margin-top:6px}
 nav .links{display:flex;gap:26px;margin-left:auto;font-weight:700}
 nav .links a{text-decoration:none;padding:10px 0}
 nav .links a:hover{color:var(--or)}
@@ -78,20 +78,20 @@ nav .btn{min-height:44px;font-size:15px;padding:0 16px;box-shadow:none}
 /* offers */
 .shead{text-align:center}
 .shead .sub{color:var(--mute);margin:12px auto 0;max-width:34em}
-.shead .tag{display:inline-block;background:var(--pe);color:var(--or2);font:700 14px/1 Poppins;padding:8px 14px;border-radius:99px;margin-bottom:14px;letter-spacing:.04em}
+.shead .tag{display:inline-block;background:var(--pe);color:var(--or2);font:700 14px/1 "Plus Jakarta Sans";padding:8px 14px;border-radius:99px;margin-bottom:14px;letter-spacing:.04em}
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:46px}
 .offer{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 2px 0 rgba(29,43,92,.06),0 18px 40px rgba(29,43,92,.08);display:flex;flex-direction:column;transition:transform .25s}
 .offer:hover{transform:translateY(-4px)}
 .offer button.pic{all:unset;cursor:zoom-in;display:block;position:relative;background:var(--cr2)}
 .offer .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
-.offer .code{position:absolute;left:12px;bottom:12px;background:var(--nv);color:#fff;font:700 13px/1 Poppins;padding:7px 10px;border-radius:8px}
-.offer .deal{position:absolute;right:12px;bottom:12px;background:var(--or);color:#fff;font:800 14px/1 Poppins;padding:8px 11px;border-radius:8px;transform:rotate(3deg)}
+.offer .code{position:absolute;left:12px;bottom:12px;background:var(--nv);color:#fff;font:700 13px/1 "Plus Jakarta Sans";padding:7px 10px;border-radius:8px}
+.offer .deal{position:absolute;right:12px;bottom:12px;background:var(--or);color:#fff;font:800 14px/1 "Plus Jakarta Sans";padding:8px 11px;border-radius:8px;transform:rotate(3deg)}
 .offer .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .offer .meta{color:var(--mute);font-size:15px;line-height:1.4}
 .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.price b{font:800 28px/1 Poppins;color:var(--or)}
+.price b{font:700 30px/1 Fraunces;color:var(--or)}
 .price s{color:#8a8fa6;font-size:16px}
-.price span{font:700 13px/1 Poppins;color:var(--wa);background:#E6F6EC;padding:5px 8px;border-radius:6px}
+.price span{font:700 13px/1 "Plus Jakarta Sans";color:var(--wa);background:#E6F6EC;padding:5px 8px;border-radius:6px}
 .offer .btn{margin-top:12px;width:100%;min-height:48px;font-size:16px;box-shadow:0 4px 0 #168a46}
 .fine{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}
 /* categories */
@@ -102,13 +102,13 @@ nav .btn{min-height:44px;font-size:15px;padding:0 16px;box-shadow:none}
 .cat .t{display:flex;align-items:center;gap:12px;padding:4px 4px 0}
 .cat .t svg{width:38px;height:38px;flex:none;color:var(--nv)}
 .cat h3{font:800 19px/1.15 Mukta;color:var(--nv)}
-.cat h3 small{display:block;font:600 12px/1.3 Poppins;color:var(--mute);letter-spacing:.04em;margin-top:3px}
+.cat h3 small{display:block;font:600 12px/1.3 "Plus Jakarta Sans";color:var(--mute);letter-spacing:.04em;margin-top:3px}
 .cat img{border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%}
-.cat .ask{font:700 14px/1 Poppins;color:var(--wa);padding:0 4px 4px}
+.cat .ask{font:700 14px/1 "Plus Jakarta Sans";color:var(--wa);padding:0 4px 4px}
 /* how */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px;counter-reset:s}
 .step{background:#fff;border-radius:22px;padding:28px 24px;position:relative;border:2px solid rgba(29,43,92,.08)}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:22px;width:40px;height:40px;border-radius:12px;background:var(--or);color:#fff;font:800 20px/40px Poppins;text-align:center;box-shadow:0 4px 0 var(--or2)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:22px;width:40px;height:40px;border-radius:12px;background:var(--or);color:#fff;font:800 20px/40px "Plus Jakarta Sans";text-align:center;box-shadow:0 4px 0 var(--or2)}
 .step h3{font-family:Mukta;font-size:23px;margin-top:6px}
 .step p{color:var(--mute);margin-top:6px;font-size:16px}
 /* contact */
@@ -116,14 +116,14 @@ nav .btn{min-height:44px;font-size:15px;padding:0 16px;box-shadow:none}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(30px,5vw,70px);align-items:center}
 .contact .who{font:700 18px/1 Mukta;color:#F6A04D}
 .contact h2{color:#fff;margin-top:12px}
-.phone{display:block;font:800 clamp(36px,5.6vw,64px)/1 Poppins;color:#fff;text-decoration:none;margin-top:20px;letter-spacing:-.01em}
+.phone{display:block;font:700 clamp(36px,5.6vw,66px)/1 Fraunces;color:#fff;text-decoration:none;margin-top:20px;letter-spacing:-.01em}
 .contact p.n{margin-top:12px;opacity:.8}
 .contact .cta{justify-content:flex-start}
 .contact .b-ln{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
 .qr{background:#fff;border-radius:24px;padding:18px 18px 14px;max-width:260px;width:100%;justify-self:center;text-align:center;box-shadow:0 0 0 8px rgba(255,255,255,.08)}
 .qr img{width:100%;aspect-ratio:1;image-rendering:pixelated}
 .qr span{display:block;font:800 17px/1 Mukta;color:var(--or);margin-top:10px}
-.contact .ghost{position:absolute;right:-60px;bottom:-80px;width:420px;opacity:.05;pointer-events:none;filter:brightness(10)}
+.contact .ghost{position:absolute;right:-60px;bottom:-80px;width:420px;opacity:.06;pointer-events:none;filter:brightness(0) invert(1)}
 /* footer */
 footer{background:var(--nv2);color:#c9cde0;padding:34px max(5vw,18px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;font-size:15px}
@@ -137,7 +137,7 @@ footer .bb a{color:#F6A04D;font-weight:700;text-decoration:none}
 dialog{border:0;padding:0;background:transparent;max-width:min(560px,92vw);max-height:92vh}
 dialog::backdrop{background:rgba(20,31,69,.85)}
 dialog img{max-height:86vh;width:auto;border-radius:14px}
-dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--nv);font:700 22px/1 Poppins;cursor:pointer}
+dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--nv);font:700 22px/1 "Plus Jakarta Sans";cursor:pointer}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:960px){
@@ -149,7 +149,7 @@ dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-
 }
 @media(max-width:600px){
  body{font-size:16px}
- .brand img{width:42px;height:42px}.brand b{font-size:19px}.brand small{font-size:9px}
+ .brand img{height:50px}
  nav .btn span{display:none}nav .btn{padding:0 12px}
  .offers{grid-template-columns:minmax(0,1fr);gap:22px}
  .grid4{gap:12px}.cat{padding:10px;gap:10px;border-radius:16px}.cat .t{flex-direction:column;align-items:flex-start;gap:6px}.cat .t svg{width:30px;height:30px}.cat h3{font-size:17px}.cat .ask{font-size:13px}
@@ -165,7 +165,7 @@ dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></symbol></svg>
 
 <nav><div class="wrap">
- <a class="brand" href="#top" aria-label="Renu's Home Shop"><img src="a/icon.svg" alt="" width="50" height="50"><div><b>Renu's <span>Home Shop</span></b><small>HOME · KITCHEN · CARE</small></div></a>
+ <a class="brand" href="#top"><img src="a/logo.svg" alt="Renu's Home Shop" width="420" height="118"></a>
  <div class="links"><a href="#offers">ऑफ़र</a><a href="#range">सामान</a><a href="#order">ऑर्डर कैसे करें</a><a href="#contact">संपर्क</a></div>
  <a class="btn b-wa" data-wa="नमस्ते रेणु जी, मुझे सामान के बारे में जानना है।" href="https://wa.me/919926027138"><svg><use href="#wa"/></svg><span>WhatsApp</span></a>
 </div></nav>
@@ -173,7 +173,7 @@ dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-
 <header class="band hero" id="top"><div class="wrap">
  <h1>आपकी हर रोज़ की ज़रूरतें,</h1>
  <div class="ribbon">एक ही जगह</div>
- <svg class="swoosh" viewBox="0 0 320 16" aria-hidden="true"><path d="M4 12 C90 2 230 2 316 10" stroke="#E8601C" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+ <svg class="swoosh" viewBox="0 0 320 16" aria-hidden="true"><path d="M4 12 C90 2 230 2 316 10" stroke="#F0641E" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
  <p class="eyebrow">Home <i></i> Kitchen <i></i> Personal Care</p>
  <p class="lead">किचन के डब्बों से लेकर एयर फ़्रायर तक, सफ़ाई से लेकर स्किन केयर तक। रेणुका जी से सीधे पूछिए, WhatsApp पर ऑर्डर कीजिए।</p>
  <div class="cta">
@@ -229,7 +229,7 @@ dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-
 </div></section>
 
 <footer><div class="wrap">
- <a class="brand" href="#top"><img src="a/icon.svg" alt="" width="44" height="44"><div><b>Renu's <span style="color:#F6A04D">Home Shop</span></b><small style="color:#9aa1c0">आपकी हर रोज़ की ज़रूरतें, एक ही जगह</small></div></a>
+ <a class="brand" href="#top"><img src="a/logo-white.svg" alt="Renu's Home Shop" width="420" height="118" style="height:58px"></a>
  <div>रेणुका व्यास · <a href="tel:+919926027138" style="text-decoration:none">+91 99260 27138</a> · © 2026</div>
  <div class="bb">Brand &amp; website by <a href="https://thebeyondbranding.com" target="_blank" rel="noopener">Beyond Branding</a></div>
 </div></footer>
