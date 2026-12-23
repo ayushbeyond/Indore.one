@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HD Wires office in 3D | Beyond Arch</title>
+<meta name="description" content="Walk through the HD Wires office at RCM Crest, Indore, in 3D. Built to scale by Beyond Arch.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="HD Wires office in 3D"><meta property="og:description" content="Rotate, measure and walk through the office. By Beyond Arch.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 34'%3E%3Cpath d='M3 31V16a13 13 0 0 1 26 0v15h-7V16a6 6 0 0 0-12 0v15z' fill='%231e1b19'/%3E%3Cpath d='M13.5 31V16a2.5 2.5 0 0 1 5 0v15z' fill='%23a34f1f'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@450;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfddda,#1c1b1b);--bg2:light-dark(#f4f3f1,#2b2928);--ink:light-dark(#1e1b19,#f3f0ec);--mut:light-dark(#5f5953,#b5ada5);--card:light-dark(#fffffff2,#262423f2);--line:light-dark(#00000022,#ffffff26);--cu:light-dark(#a34f1f,#e58a54);--on:light-dark(#fff,#1c1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,var(--bg2),var(--bg) 75%);color:var(--ink);font:450 15px/1.45 Archivo,system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;white-space:nowrap}
+:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+body.walk{background:linear-gradient(#a9c6da,#dfe8ea 55%,#b9b3a8 56%)}
+body.walk header>div:first-child{background:var(--card);padding:4px 12px 8px;border-radius:12px}
+#view{position:fixed;inset:0;touch-action:none}#view canvas{display:block}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#tags div{position:absolute;left:0;top:0;padding:2px 7px;border-radius:6px;background:var(--card);font-size:13px;line-height:1.25;font-weight:600;text-align:center;white-space:nowrap;will-change:transform}
+#tags span{display:block;font-weight:450;color:var(--mut)}
+#tags .m{background:var(--cu);color:var(--on);font-size:15px}
+header{position:fixed;left:16px;top:12px;right:16px;display:flex;justify-content:space-between;align-items:start;gap:10px;pointer-events:none}
+header>*{pointer-events:auto}
+h1{font-size:21px;line-height:1.1;margin:4px 0 2px;font-weight:700}header p{margin:0;font-size:13px;color:var(--mut)}
+.id{display:flex;gap:12px;align-items:center}.brand{display:flex;gap:8px;align-items:center;padding-right:12px;border-right:1px solid var(--line)}.brand strong{font-size:15px;line-height:1.05;font-weight:700}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:3px}
+.seg button{padding:0 13px;min-height:44px}.seg [aria-pressed=true],#tools [aria-pressed=true]{background:var(--ink);color:var(--bg2);font-weight:600}
+#tools{position:fixed;right:16px;top:76px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#tools>*{background:var(--card);border-radius:10px}
+#tools label{padding:8px 12px;font-size:13px;display:block;width:138px}#tools output{float:right;font-weight:600}
+input[type=range]{width:100%;height:28px;accent-color:var(--cu);margin:0;display:block}
+footer{position:fixed;left:0;right:0;bottom:0;padding-bottom:12px;pointer-events:none}
+footer>*{pointer-events:auto}
+#rooms{display:flex;gap:6px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+#rooms button{background:var(--card);flex:none}#rooms [aria-pressed=true]{background:var(--cu);color:var(--on);font-weight:600}
+#card{margin:0 16px 10px;background:var(--card);border-radius:14px;padding:14px 16px;max-width:400px;position:relative}
+#card h2{margin:0 40px 2px 0;font-size:18px;line-height:1.2}#card b{font-size:22px;font-weight:700;color:var(--cu)}#card p{margin:4px 0 0}
+.x{position:absolute;right:4px;top:4px;width:44px;padding:0;font-size:22px}
+#info{position:fixed;inset:auto 0 0 auto;top:0;width:min(460px,100%);background:light-dark(#fff,#232120);overflow:auto;padding:20px 20px 40px;z-index:5}
+#info h2{font-size:22px;margin:6px 40px 8px 0}#info h3{font-size:16px;margin:20px 0 4px}#info p,#info li{font-size:15px}#info ul{padding-left:18px;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:6px 6px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+#stick{position:fixed;left:24px;bottom:84px;width:112px;height:112px;border-radius:50%;background:var(--card);border:1px solid var(--line);touch-action:none}
+#stick i{position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:var(--cu)}
+#hint{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg2);padding:8px 14px;border-radius:10px;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:16px;color:var(--mut)}
+[hidden]{display:none!important}
+@media(max-width:620px){header{flex-direction:column;gap:6px}.seg{align-self:stretch}.seg button{flex:1}
+#tools{top:auto;bottom:66px;left:16px;right:16px;flex-direction:row}#tools>*{padding:0 11px;flex:1 1 auto}#tools label{width:auto;flex:1 1 120px;padding:5px 10px 0;height:48px}#tools input{height:22px}#tools button{min-height:48px}
+#hint{top:136px;width:max-content}#card{margin-bottom:64px}#stick{bottom:76px}}
+</style></head><body>
+<div id="view"></div><div id="tags"></div><div id="load">Beyond Arch is building the office…</div>
+<header><div class="id"><div class="brand"><svg viewBox="0 0 32 34" width="28" height="30" aria-hidden="true"><path d="M3 31V16a13 13 0 0 1 26 0v15h-7V16a6 6 0 0 0-12 0v15z" fill="currentColor"/><path d="M13.5 31V16a2.5 2.5 0 0 1 5 0v15z" fill="var(--cu)"/></svg><strong>Beyond<br>Arch</strong></div><div><h1>HD Wires office</h1><p>RCM Crest, Palasia, Indore</p></div></div>
+<div class="seg" role="group" aria-label="View"><button id="v-orbit" aria-pressed="true">Overview</button><button id="v-plan" aria-pressed="false">Plan</button><button id="v-walk" aria-pressed="false">Walk inside</button></div></header>
+<div id="tools"><label id="cutbox" for="cut">Walls <output id="cutv"></output><input id="cut" type="range" min="36" max="120" step="6" value="54"></label>
+<button id="b-lab" aria-pressed="true">Sizes</button><button id="b-mea" aria-pressed="false">Measure</button><button id="b-inf" aria-pressed="false">About</button></div>
+<div id="stick" hidden aria-label="Move"><i></i></div><div id="hint" hidden></div>
+<footer><div id="card" hidden></div><div id="rooms" aria-label="Rooms"></div></footer>
+<aside id="info" hidden><button class="x" id="infx" aria-label="Close">×</button><h2>How this model was built</h2>
+<p>Every wall, column, door, desk and seat sits at the position drawn in The Wayout Design Studio's furniture layout, drawing 03, dated 06/07/26. Lengths and widths are to scale.</p>
+<h3>Not on the drawing</h3><ul><li>Heights: 10'-0" ceiling, 7'-0" doors, 2'-6" desks, 4'-0" cubicle screens.</li><li>Colours, materials, lighting, monitors and plant types.</li><li>The 4'-0" square in reception has no label. It is shown as a low centre table.</li></ul>
+<h3>Room sizes</h3><p>"Drawing" is the size printed on the sheet. "Model" is the clear size between the drawn faces.</p><table id="tbl"><thead><tr><th>Room</th><th>Drawing</th><th>Model</th></tr></thead><tbody></tbody></table>
+<p>Verify all sizes on site before any work, as the drawing notes ask.</p><h3>Made by Beyond Arch</h3><p>3D spaces from floor plans, part of <a href="https://thebeyondbranding.com" style="color:var(--cu)">The Beyond Branding</a>.</p></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="/beyondarch/hdwires/model.js"></script><script src="/beyondarch/hdwires/app.js"></script></body></html>
