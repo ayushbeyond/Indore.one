@@ -1,0 +1,8 @@
+# Never commit payment keys or the master 3D files
+.env*
+rzp-key*
+*.glb
+*.gltf
+*.zip
+node_modules
+.vercel
