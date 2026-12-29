@@ -7,9 +7,9 @@ const crypto = require('crypto');
 
 // The only place prices are charged from. Amounts are in paise.
 const PRODUCTS = {
-  images:     { name: 'Rajwada Image Pack',             amount: 19900,  file: 'rajwada/Rajwada_Image_Pack.zip' },
-  model:      { name: 'Rajwada 3D Model, Personal',     amount: 49900,  file: 'rajwada/Rajwada_3D_Personal.zip' },
-  commercial: { name: 'Rajwada 3D Model, Commercial',   amount: 149900, file: 'rajwada/Rajwada_3D_Commercial.zip' },
+  images:     { name: 'Rajwada Image Pack',             amount: 49900,  file: 'rajwada/Rajwada_Image_Pack.zip' },
+  model:      { name: 'Rajwada 3D Model, Personal',     amount: 199900,  file: 'rajwada/Rajwada_3D_Personal.zip' },
+  commercial: { name: 'Rajwada 3D Model, Commercial',   amount: 799900, file: 'rajwada/Rajwada_3D_Commercial.zip' },
 };
 const LINK_HOURS = 48;
 
